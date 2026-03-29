@@ -1,27 +1,145 @@
 <!doctype html>
-<html lang="es">
+<html lang="es-CL">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Metropolitan Santiago</title>
+    <meta name="theme-color" content="#cc2b21" />
+    <meta name="msapplication-TileColor" content="#cc2b21" />
+
+    <!-- =====================
+         SEO PRIMARIO
+    ===================== -->
+    <title>Metropolitan Santiago | Convention & Event Center en Vitacura</title>
     <meta
       name="description"
-      content="Transformamos eventos en recuerdos memorables."
+      content="Metropolitan Santiago es el principal centro de convenciones y eventos de Chile, ubicado en Vitacura. Más de 7.308 m² de salones para corporativos, congresos, ferias, matrimonios y celebraciones."
+    />
+    <meta
+      name="keywords"
+      content="centro de eventos Santiago, convenciones Chile, salones eventos Vitacura, matrimonios Santiago, congresos Chile, GL events, Metropolitan Santiago"
+    />
+    <meta name="author" content="Metropolitan Santiago" />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://www.metropolitansantiago.cl/" />
+    <link
+      rel="alternate"
+      hreflang="es-CL"
+      href="https://www.metropolitansantiago.cl/"
+    />
+    <link
+      rel="alternate"
+      hreflang="en"
+      href="https://www.metropolitansantiago.cl/en/"
     />
 
-    <!-- Google Fonts -->
+    <!-- =====================
+         OPEN GRAPH (Facebook, LinkedIn, WhatsApp)
+    ===================== -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Metropolitan Santiago" />
+    <meta
+      property="og:title"
+      content="Metropolitan Santiago | Convention & Event Center"
+    />
+    <meta
+      property="og:description"
+      content="El principal centro de convenciones y eventos de Chile. Más de 7.308 m² de salones en Vitacura con vista a la Cordillera de los Andes."
+    />
+    <meta
+      property="og:image"
+      content="https://www.metropolitansantiago.cl/assets/img/og-image.jpg"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:url" content="https://www.metropolitansantiago.cl/" />
+    <meta property="og:locale" content="es_CL" />
+
+    <!-- =====================
+         TWITTER CARD
+    ===================== -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Metropolitan Santiago | Convention & Event Center"
+    />
+    <meta
+      name="twitter:description"
+      content="El principal centro de convenciones y eventos de Chile, ubicado en Vitacura."
+    />
+    <meta
+      name="twitter:image"
+      content="https://www.metropolitansantiago.cl/assets/img/og-image.jpg"
+    />
+
+    <!-- =====================
+         SCHEMA.ORG (Google Rich Results)
+    ===================== -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "EventVenue",
+        "name": "Metropolitan Santiago Convention & Event Center",
+        "description": "Centro de convenciones y eventos ubicado en Vitacura, Santiago de Chile. Más de 7.308 m² de espacios interiores y exteriores para todo tipo de eventos.",
+        "url": "https://www.metropolitansantiago.cl",
+        "logo": "https://www.metropolitansantiago.cl/assets/img/Logo-MET.png",
+        "image": "https://www.metropolitansantiago.cl/assets/img/og-image.jpg",
+        "telephone": "+56442057500",
+        "email": "info@metropolitansantiago.cl",
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Costanera Sur S.J.E. de Balaguer 5600",
+          "addressLocality": "Vitacura",
+          "addressRegion": "Región Metropolitana",
+          "addressCountry": "CL"
+        },
+        "geo": {
+          "@type": "GeoCoordinates",
+          "latitude": -33.4105,
+          "longitude": -70.5797
+        },
+        "openingHours": "Mo-Fr 09:00-18:00",
+        "sameAs": [
+          "https://www.instagram.com/metropolitansantiago",
+          "https://www.linkedin.com/company/metropolitan-santiago"
+        ]
+      }
+    </script>
+
+    <!-- =====================
+         PERFORMANCE: Preconnect y Preload
+    ===================== -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+
+    <!-- Preload fuente crítica -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+    />
     <link
       href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Font Awesome -->
+    <!-- =====================
+         ESTILOS EXTERNOS
+    ===================== -->
+    <!-- Font Awesome — solo iconos de redes sociales -->
     <link
       rel="stylesheet"
       href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
     />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      />
+    </noscript>
 
     <!-- Swiper CSS -->
     <link
@@ -31,8 +149,14 @@
 
     <!-- Main CSS -->
     <link rel="stylesheet" href="assets/css/styles.css" />
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   </head>
   <body>
+    <!-- Saltar al contenido principal (accesibilidad) -->
+    <a href="#main-content" class="skip-nav">Saltar al contenido</a>
+
     <header class="site-header" id="siteHeader">
       <div class="site-header__inner">
         <a
@@ -42,6 +166,11 @@
         >
           <img
             src="assets/img/Logo-MET.png"
+            alt="Metropolitan Santiago Convention & Event Center"
+            title="Metropolitan Santiago"
+            width="200"
+            height="auto"
+            loading="eager"
             alt="Metropolitan Santiago"
             class="site-header__logo"
           />
@@ -110,27 +239,29 @@
         </nav>
 
         <div class="site-header__actions">
-          <div class="site-header__actions-group">
-            <div class="site-header__langs" aria-label="Selector de idioma">
-              <a href="#" class="site-header__lang">ESP</a>
-              <a href="#" class="site-header__lang">ING</a>
-            </div>
-
-            <a href="#" class="site-header__cta">COTIZA AQUÍ</a>
+          <!-- DIV 1: Selector de idioma -->
+          <div class="site-header__langs" aria-label="Selector de idioma">
+            <a href="#" class="site-header__lang">ESP</a>
+            <a href="#" class="site-header__lang">ING</a>
           </div>
 
-          <button
-            class="site-header__toggle"
-            id="menuToggle"
-            type="button"
-            aria-label="Abrir menú"
-            aria-expanded="false"
-            aria-controls="megaMenu"
-          >
-            <span></span>
-            <span></span>
-            <span></span>
-          </button>
+          <!-- DIV 2: CTA + Hamburger -->
+          <div class="site-header__actions-row">
+            <a href="#" class="site-header__cta">COTIZA AQUÍ</a>
+
+            <button
+              class="site-header__toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="megaMenu"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
         </div>
       </div>
 
@@ -224,7 +355,9 @@
                   alt="Celebraciones especiales"
                 />
                 <div class="mega-menu__feature-content">
-                  <h3>CELEBRACIONES<br />ESPECIALES</h3>
+                  <h3 class="mega-menu__title">
+                    CELEBRACIONES<br />ESPECIALES
+                  </h3>
                   <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
                 </div>
               </aside>
@@ -234,7 +367,7 @@
       </div>
     </header>
 
-    <main>
+    <main id="main-content">
       <section class="hero" aria-label="Hero principal">
         <div class="swiper hero-slider">
           <div class="swiper-wrapper">
@@ -244,8 +377,10 @@
                   <!-- Imagen fallback -->
                   <img
                     src="assets/img/hero-bg.jpg"
-                    alt="Evento en Metropolitan Santiago"
+                    alt="Salón de eventos en Metropolitan Santiago, Vitacura"
+                    title="Metropolitan Santiago - Eventos de clase mundial"
                     class="hero-media--image"
+                    loading="eager"
                   />
 
                   <!-- Video opcional -->
@@ -255,9 +390,11 @@
                     muted
                     loop
                     playsinline
+                    title="Video presentación Metropolitan Santiago"
+                    aria-label="Video de presentación"
                   >
                     <source
-                      src="https://www.expomin.cl/wp-content/uploads/2025/05/Expomin_home.mp4"
+                      src="assets/img/metropolitan-website-2024_optimizado.mp4"
                       type="video/mp4"
                     />
                   </video>
@@ -312,8 +449,10 @@
                   <!-- Imagen fallback -->
                   <img
                     src="assets/img/hero-bg.jpg"
-                    alt="Evento en Metropolitan Santiago"
+                    alt="Salón de eventos en Metropolitan Santiago, Vitacura"
+                    title="Metropolitan Santiago - Eventos de clase mundial"
                     class="hero-media--image"
+                    loading="eager"
                   />
 
                   <!-- Video opcional -->
@@ -323,9 +462,11 @@
                     muted
                     loop
                     playsinline
+                    title="Video presentación Metropolitan Santiago"
+                    aria-label="Video de presentación"
                   >
                     <source
-                      src="https://www.expomin.cl/wp-content/uploads/2025/05/Expomin_home.mp4"
+                      src="assets/img/metropolitan-website-2024_optimizado.mp4"
                       type="video/mp4"
                     />
                   </video>
@@ -380,7 +521,12 @@
       <section class="about-intro" aria-labelledby="about-intro-title">
         <div class="about-intro__container">
           <header class="about-intro__header">
-            <h2 class="about-intro__title" id="about-intro-title">
+            <h2
+              class="about-intro__title"
+              data-animate
+              data-delay="0"
+              id="about-intro-title"
+            >
               CREAMOS EL<br />
               ESCENARIO PERFECTO PARA<br />
               TUS GRANDES IDEAS
@@ -388,14 +534,16 @@
           </header>
 
           <div class="about-intro__content">
-            <div class="about-intro__media">
+            <div class="about-intro__media" data-animate data-delay="100">
               <img
                 src="assets/img/creamos.jpg"
-                alt="Presentación en Metropolitan Santiago"
+                alt="Presentación corporativa en Metropolitan Santiago"
+                title="Creamos el escenario perfecto para tus grandes ideas"
+                loading="lazy"
               />
             </div>
 
-            <div class="about-intro__body">
+            <div class="about-intro__body" data-animate data-delay="200">
               <p class="about-intro__text">
                 Combinamos la excelencia internacional de GL events con un trato
                 humano y cercano. <br />Nos enfocamos en dar valor a cada metro
@@ -415,7 +563,7 @@
 
       <section class="event-types" aria-labelledby="event-types-title">
         <div class="event-types__container">
-          <header class="event-types__header">
+          <header class="event-types__header" data-animate>
             <h2 class="event-types__title" id="event-types-title">
               TIPOS DE EVENTO
             </h2>
@@ -427,7 +575,9 @@
                 <div class="event-type-card__media">
                   <img
                     src="assets/img/corporativo.jpg"
-                    alt="Evento corporativo"
+                    alt="Evento corporativo en Metropolitan Santiago"
+                    title="Eventos Corporativos - Metropolitan Santiago"
+                    loading="lazy"
                   />
                 </div>
                 <div class="event-type-card__overlay"></div>
@@ -446,7 +596,9 @@
                 <div class="event-type-card__media">
                   <img
                     src="assets/img/entertainment.jpg"
-                    alt="Evento entertainment"
+                    alt="Evento de entretenimiento en Metropolitan Santiago"
+                    title="Entertainment - Metropolitan Santiago"
+                    loading="lazy"
                   />
                 </div>
                 <div class="event-type-card__overlay"></div>
@@ -463,7 +615,12 @@
             <article class="event-type-card" data-event-card>
               <a href="#" class="event-type-card__link">
                 <div class="event-type-card__media">
-                  <img src="assets/img/congresos.jpg" alt="Congresos" />
+                  <img
+                    src="assets/img/congresos.jpg"
+                    alt="Congresos y conferencias en Metropolitan Santiago"
+                    title="Congresos - Metropolitan Santiago"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="event-type-card__overlay"></div>
                 <div class="event-type-card__content">
@@ -479,7 +636,12 @@
             <article class="event-type-card" data-event-card>
               <a href="#" class="event-type-card__link">
                 <div class="event-type-card__media">
-                  <img src="assets/img/ferias.jpg" alt="Ferias" />
+                  <img
+                    src="assets/img/ferias.jpg"
+                    alt="Ferias y exposiciones en Metropolitan Santiago"
+                    title="Ferias - Metropolitan Santiago"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="event-type-card__overlay"></div>
                 <div class="event-type-card__content">
@@ -495,7 +657,12 @@
             <article class="event-type-card" data-event-card>
               <a href="#" class="event-type-card__link">
                 <div class="event-type-card__media">
-                  <img src="assets/img/celebraciones.jpg" alt="Celebraciones" />
+                  <img
+                    src="assets/img/celebraciones.jpg"
+                    alt="Celebraciones especiales en Metropolitan Santiago"
+                    title="Celebraciones - Metropolitan Santiago"
+                    loading="lazy"
+                  />
                 </div>
                 <div class="event-type-card__overlay"></div>
                 <div class="event-type-card__content">
@@ -520,7 +687,11 @@
       <section class="eventos-banner" aria-labelledby="eventos-banner-title">
         <div class="eventos-banner__container">
           <div class="eventos-banner__text">
-            <h2 class="eventos-banner__title" id="eventos-banner-title">
+            <h2
+              class="eventos-banner__title"
+              data-animate
+              id="eventos-banner-title"
+            >
               <span class="eventos-banner__line">EVENTOS</span>
               <span class="eventos-banner__line eventos-banner__line--indent">
                 <span class="eventos-banner__word">TODO</span>
@@ -528,7 +699,7 @@
               </span>
             </h2>
 
-            <div class="eventos-banner__footer">
+            <div class="eventos-banner__footer" data-animate data-delay="150">
               <ul class="eventos-banner__tags" aria-label="Tipos de evento">
                 <li>CORPORATIVO</li>
                 <li aria-hidden="true">·</li>
@@ -554,15 +725,17 @@
         <div class="matrimonios__media">
           <img
             src="assets/img/matrimonios_bg.jpg"
-            alt="Matrimonios en Metropolitan Santiago"
+            alt="Matrimonio elegante en Metropolitan Santiago, Vitacura"
+            title="Matrimonios - El centro de eventos que buscan para su matrimonio"
             class="matrimonios__img"
+            loading="lazy"
           />
           <div class="matrimonios__overlay"></div>
         </div>
 
         <div class="matrimonios__container">
           <div class="matrimonios__content">
-            <header class="matrimonios__header">
+            <header class="matrimonios__header" data-animate>
               <h2 class="matrimonios__title" id="matrimonios-title">
                 EL CENTRO DE EVENTOS<br />
                 QUE BUSCAN PARA<br />
@@ -570,7 +743,7 @@
               </h2>
             </header>
 
-            <div class="matrimonios__body">
+            <div class="matrimonios__body" data-animate data-delay="150">
               <div class="matrimonios__texts">
                 <p class="matrimonios__text">
                   Celebren su unión en el corazón de Vitacura, en un entorno con
@@ -599,7 +772,7 @@
       </section>
       <section class="numeros" aria-labelledby="numeros-title">
         <div class="numeros__container">
-          <header class="numeros__header">
+          <header class="numeros__header" data-animate>
             <h2 class="numeros__title" id="numeros-title">NUESTROS NÚMEROS</h2>
           </header>
 
@@ -608,8 +781,10 @@
             <div class="numeros__media">
               <img
                 src="assets/img/numeros.jpg"
-                alt="Metropolitan Santiago"
+                alt="Acceso principal a Metropolitan Santiago en Vitacura"
+                title="Metropolitan Santiago - 16.596 m² de parque y explanada"
                 class="numeros__img"
+                loading="lazy"
               />
             </div>
 
@@ -624,6 +799,7 @@
                     alt=""
                     width="64"
                     height="64"
+                    loading="lazy"
                   />
                 </div>
                 <div class="numeros__stat-body">
@@ -651,6 +827,7 @@
                     alt=""
                     width="64"
                     height="64"
+                    loading="lazy"
                   />
                 </div>
                 <div class="numeros__stat-body">
@@ -676,6 +853,7 @@
                     alt=""
                     width="64"
                     height="64"
+                    loading="lazy"
                   />
                 </div>
                 <div class="numeros__stat-body">
@@ -739,7 +917,7 @@
       <section class="salones" aria-labelledby="salones-title">
         <div class="salones__container">
           <!-- BLOQUE SUPERIOR: título izq + imagen der -->
-          <div class="salones__top">
+          <div class="salones__top" data-animate>
             <header class="salones__header">
               <h2 class="salones__title" id="salones-title">
                 NUESTROS<br />SALONES
@@ -749,17 +927,21 @@
             <div class="salones__img-primary">
               <img
                 src="assets/img/salones-01.jpg"
-                alt="Salón principal Metropolitan Santiago"
+                alt="Gran salón de eventos Metropolitan Santiago con iluminación escénica"
+                title="Nuestros Salones - Metropolitan Santiago"
+                loading="lazy"
               />
             </div>
           </div>
 
           <!-- BLOQUE MEDIO: imagen izq + texto + botón der -->
-          <div class="salones__mid">
+          <div class="salones__mid" data-animate data-delay="100">
             <div class="salones__img-secondary">
               <img
                 src="assets/img/salones-02.jpg"
-                alt="Detalle salones Metropolitan Santiago"
+                alt="Decoración y detalles de ambientación en salones Metropolitan Santiago"
+                title="Salones versátiles para todo tipo de eventos"
+                loading="lazy"
               />
             </div>
 
@@ -780,7 +962,7 @@
           </div>
 
           <!-- BLOQUE INFERIOR: párrafo grande dos colores -->
-          <div class="salones__bottom">
+          <div class="salones__bottom" data-animate data-delay="150">
             <p class="salones__statement">
               <span class="salones__statement-dark"
                 >Nuestra versatilidad permite configurar espacios desde
@@ -800,18 +982,22 @@
       <section class="gastronomia" aria-labelledby="gastronomia-title">
         <div class="gastronomia__container">
           <!-- IMÁGENES: DIV1 (izq pequeña + der grande) + DIV2 (ancha) -->
-          <div class="gastronomia__media">
+          <div class="gastronomia__media" data-animate data-delay="100">
             <div class="gastronomia__div1">
               <div class="gastronomia__div1-left">
                 <img
                   src="assets/img/gastronomia-01.jpg"
-                  alt="Gastronomía Metropolitan Santiago"
+                  alt="Gastronomía de autor servida en Metropolitan Santiago"
+                  title="Gastronomía - Metropolitan Santiago"
+                  loading="lazy"
                 />
               </div>
               <div class="gastronomia__div1-right">
                 <img
                   src="assets/img/gastronomia-02.jpg"
-                  alt="Gastronomía Metropolitan Santiago"
+                  alt="Creaciones culinarias del chef Víctor Muñoz Latapiat"
+                  title="Banquetería de autor - Metropolitan Santiago"
+                  loading="lazy"
                 />
               </div>
             </div>
@@ -819,13 +1005,15 @@
             <div class="gastronomia__div2">
               <img
                 src="assets/img/gastronomia-03.jpg"
-                alt="Gastronomía Metropolitan Santiago"
+                alt="Plato gourmet de la carta de gastronomía de Metropolitan Santiago"
+                title="Gastronomía premium para eventos - Metropolitan Santiago"
+                loading="lazy"
               />
             </div>
           </div>
 
           <!-- CONTENIDO: título y textos -->
-          <div class="gastronomia__content">
+          <div class="gastronomia__content" data-animate>
             <header class="gastronomia__header">
               <h2 class="gastronomia__title" id="gastronomia-title">
                 GASTRONOMÍA
@@ -875,11 +1063,11 @@
       </section>
       <section class="calendario" aria-labelledby="calendario-title">
         <div class="calendario__container">
-          <header class="calendario__header">
+          <header class="calendario__header" data-animate>
             <h2 class="calendario__title" id="calendario-title">CALENDARIO</h2>
           </header>
 
-          <div class="calendario__slider-wrap">
+          <div class="calendario__slider-wrap" data-animate data-delay="100">
             <!-- Flecha izquierda -->
             <button
               class="calendario__arrow calendario__arrow--prev"
@@ -896,7 +1084,9 @@
                   <div class="calendario__card-media">
                     <img
                       src="assets/img/evento-01.jpg"
-                      alt="Guerreras K-POP – Huntrx"
+                      alt="Guerreras K-POP con Huntrx en Metropolitan Santiago"
+                      title="Guerreras K-POP – Huntrx | Diciembre 2025"
+                      loading="lazy"
                     />
                   </div>
                   <div class="calendario__card-body">
@@ -920,7 +1110,9 @@
                   <div class="calendario__card-media">
                     <img
                       src="assets/img/evento-02.jpg"
-                      alt="Mercata – Edición primavera"
+                      alt="Mercata Edición Primavera en Metropolitan Santiago"
+                      title="Mercata – Edición Primavera | Noviembre 2025"
+                      loading="lazy"
                     />
                   </div>
                   <div class="calendario__card-body">
@@ -942,7 +1134,12 @@
               <article class="calendario__card" data-calendario-card>
                 <a href="#" class="calendario__card-link">
                   <div class="calendario__card-media">
-                    <img src="assets/img/evento-03.jpg" alt="Evento 3" />
+                    <img
+                      src="assets/img/evento-03.jpg"
+                      alt="Congreso ICARE en Metropolitan Santiago"
+                      title="Evento en Metropolitan Santiago | Enero 2026"
+                      loading="lazy"
+                    />
                   </div>
                   <div class="calendario__card-body">
                     <div class="calendario__card-info">
@@ -963,7 +1160,12 @@
               <article class="calendario__card" data-calendario-card>
                 <a href="#" class="calendario__card-link">
                   <div class="calendario__card-media">
-                    <img src="assets/img/evento-04.jpg" alt="Evento 4" />
+                    <img
+                      src="assets/img/evento-04.jpg"
+                      alt="Gala Masters en Metropolitan Santiago"
+                      title="Evento en Metropolitan Santiago | Febrero 2026"
+                      loading="lazy"
+                    />
                   </div>
                   <div class="calendario__card-body">
                     <div class="calendario__card-info">
@@ -1022,8 +1224,10 @@
         <div class="this-place__media">
           <img
             src="assets/img/banner-this.jpg"
-            alt="Metropolitan Santiago"
+            alt="Salón ambientado para evento de gala en Metropolitan Santiago"
+            title="This is the Place - Metropolitan Santiago"
             class="this-place__bg"
+            loading="lazy"
           />
           <div class="this-place__overlay"></div>
         </div>
@@ -1031,8 +1235,10 @@
         <div class="this-place__content">
           <img
             src="assets/img/this-is-the-place.png"
-            alt="This is the place"
+            alt="This is the Place - Metropolitan Santiago Convention & Event Center"
+            title="This is the Place"
             class="this-place__logo"
+            loading="lazy"
           />
         </div>
       </section>
@@ -1041,7 +1247,7 @@
     <footer class="site-footer" role="contentinfo">
       <div class="site-footer__inner">
         <!-- COLUMNA 1: Logo + dirección -->
-        <div class="site-footer__col site-footer__col--brand">
+        <div class="site-footer__col site-footer__col--brand" data-animate>
           <a
             href="#"
             class="site-footer__brand"
@@ -1049,8 +1255,10 @@
           >
             <img
               src="assets/img/logo-met-footer.png"
-              alt="Metropolitan Santiago"
+              alt="Metropolitan Santiago Convention & Event Center"
+              title="Metropolitan Santiago"
               class="site-footer__logo"
+              loading="lazy"
             />
           </a>
 
@@ -1070,7 +1278,11 @@
         </div>
 
         <!-- COLUMNA 2: RRSS + Menú -->
-        <div class="site-footer__col site-footer__col--nav">
+        <div
+          class="site-footer__col site-footer__col--nav"
+          data-animate
+          data-delay="100"
+        >
           <div class="site-footer__social">
             <h3 class="site-footer__label">RRSS</h3>
             <div class="site-footer__social-links">
@@ -1115,7 +1327,11 @@
         </div>
 
         <!-- COLUMNA 3: Formulario -->
-        <div class="site-footer__col site-footer__col--form">
+        <div
+          class="site-footer__col site-footer__col--form"
+          data-animate
+          data-delay="200"
+        >
           <h3 class="site-footer__label">FORMULARIO</h3>
 
           <form class="site-footer__form" novalidate>
@@ -1175,6 +1391,52 @@
         </div>
       </div>
     </footer>
+    <!-- Botón Scroll To Top -->
+    <button
+      id="scrollToTop"
+      class="scroll-top"
+      type="button"
+      aria-label="Volver al inicio"
+      title="Volver al inicio"
+    >
+      <svg
+        class="scroll-top__svg"
+        viewBox="0 0 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <!-- Círculo de fondo -->
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="rgba(255,255,255,0.2)"
+          stroke-width="2"
+        />
+        <!-- Círculo de progreso -->
+        <circle
+          class="scroll-top__circle"
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="var(--color-red)"
+          stroke-width="2"
+          stroke-dasharray="125.66"
+          stroke-dashoffset="125.66"
+          stroke-linecap="round"
+          transform="rotate(-90 22 22)"
+        />
+      </svg>
+      <!-- Flecha arriba -->
+      <span class="scroll-top__arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <!-- Custom Cursor -->
+    <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- Smooth Scroll — Lenis -->
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
     <script src="assets/js/main.js"></script>
   </body>

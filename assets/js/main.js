@@ -67,6 +67,11 @@ document.addEventListener("DOMContentLoaded", function () {
     body.classList.add("menu-open");
     menuOpen = true;
 
+    // Pausar smooth scroll del sitio
+    if (window.lenisInstance) {
+      window.lenisInstance.stop();
+    }
+
     if (sectionName) {
       setActiveSection(sectionName);
     } else if (!activeSection) {
@@ -84,6 +89,39 @@ document.addEventListener("DOMContentLoaded", function () {
     clearActiveStates();
     menuOpen = false;
     activeSection = null;
+
+    // Reanudar smooth scroll
+    if (window.lenisInstance) {
+      window.lenisInstance.start();
+    }
+  }
+
+  // Permitir scroll con rueda del mouse dentro del mega menú
+  // sin que se propague a Lenis
+  const megaMenuInner = document.querySelector(".mega-menu__inner");
+  if (megaMenuInner) {
+    megaMenuInner.addEventListener(
+      "wheel",
+      function (e) {
+        if (!menuOpen) return;
+        e.stopPropagation();
+
+        const scrollable = megaMenuInner;
+        const delta = e.deltaY;
+        const top = scrollable.scrollTop;
+        const maxScroll = scrollable.scrollHeight - scrollable.clientHeight;
+
+        // Prevenir scroll del sitio solo si el menú puede scrollear en esa dirección
+        if ((delta > 0 && top < maxScroll) || (delta < 0 && top > 0)) {
+          e.preventDefault();
+          scrollable.scrollTo({
+            top: top + delta,
+            behavior: "smooth",
+          });
+        }
+      },
+      { passive: false },
+    );
   }
 
   function toggleMenu(defaultSection = "quienes-somos") {
@@ -491,3 +529,193 @@ document.addEventListener("DOMContentLoaded", function () {
 ========================= */
 // Sin interacción JS requerida.
 // El formulario se conectará al backend correspondiente.
+
+/* =========================
+   SMOOTH SCROLL — Lenis
+   Desplazamiento suave nativo con inercia
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  // Lenis se carga desde CDN en el HTML
+  if (typeof Lenis === "undefined") return;
+
+  const lenis = new Lenis({
+    duration: 1.2,
+    easing: function (t) {
+      return Math.min(1, 1.001 - Math.pow(2, -10 * t));
+    },
+    smooth: true,
+    smoothTouch: false,
+  });
+
+  // Integrar con requestAnimationFrame
+  function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+  }
+  requestAnimationFrame(raf);
+
+  // Exponer globalmente para otros módulos
+  window.lenisInstance = lenis;
+});
+
+/* =========================
+   SCROLL TO TOP
+   Botón con progreso circular que aparece al bajar
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const btn = document.getElementById("scrollToTop");
+  if (!btn) return;
+
+  const circle = btn.querySelector(".scroll-top__circle");
+  const circumference = circle
+    ? parseFloat(circle.getAttribute("stroke-dasharray") || 0)
+    : 0;
+
+  function updateScrollProgress() {
+    const scrollTop = window.scrollY || document.documentElement.scrollTop;
+    const docHeight =
+      document.documentElement.scrollHeight -
+      document.documentElement.clientHeight;
+    const progress = docHeight > 0 ? scrollTop / docHeight : 0;
+
+    // Mostrar/ocultar botón
+    if (scrollTop > 400) {
+      btn.classList.add("is-visible");
+    } else {
+      btn.classList.remove("is-visible");
+    }
+
+    // Actualizar progreso del círculo
+    if (circle && circumference) {
+      const offset = circumference - progress * circumference;
+      circle.style.strokeDashoffset = offset;
+    }
+  }
+
+  window.addEventListener("scroll", updateScrollProgress, { passive: true });
+
+  btn.addEventListener("click", function () {
+    if (window.lenisInstance) {
+      window.lenisInstance.scrollTo(0, { duration: 1.4 });
+    } else {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  updateScrollProgress();
+});
+
+/* =========================
+   ANIMACIONES AL APARECER — Intersection Observer
+   Los elementos con [data-animate] aparecen al entrar al viewport
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const elements = document.querySelectorAll("[data-animate]");
+  if (!elements.length) return;
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          // Delay base de 200ms + delay personalizado del elemento
+          const extraDelay = parseInt(entry.target.dataset.delay || 0);
+          const baseDelay = 200;
+          setTimeout(function () {
+            entry.target.classList.add("is-animated");
+          }, baseDelay + extraDelay);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.25, // El elemento debe ser 25% visible antes de activarse
+      rootMargin: "0px 0px -60px 0px", // Margen negativo — se activa un poco más tarde
+    },
+  );
+
+  elements.forEach(function (el) {
+    observer.observe(el);
+  });
+});
+
+/* =========================
+   CUSTOM CURSOR
+   Anillo grande sigue exacto al mouse (llega primero)
+   Punto pequeño sigue con retraso usando lerp (llega después)
+   Cursor nativo del sistema permanece visible
+   Solo en desktop — no activa en touch devices
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  // No activar en dispositivos táctiles
+  if (window.matchMedia("(hover: none)").matches) return;
+
+  const dot = document.getElementById("cursorDot");
+  const ring = document.getElementById("cursorRing");
+  if (!dot || !ring) return;
+
+  let mouseX = 0,
+    mouseY = 0; // Posición real del mouse
+  let dotX = 0,
+    dotY = 0; // Posición del punto (lerp lento)
+  let ringX = 0,
+    ringY = 0; // Posición del anillo (lerp rápido)
+  let visible = false;
+
+  const LERP_RING = 0.08; // Anillo — llega primero pero con inercia
+  const LERP_DOT = 0.03; // Punto  — llega después, más lento
+
+  // Actualizar posición del mouse
+  document.addEventListener("mousemove", function (e) {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+
+    if (!visible) {
+      visible = true;
+      dot.style.opacity = "1";
+      ring.style.opacity = "1";
+      // Inicializar posiciones para evitar salto desde 0,0
+      dotX = ringX = mouseX;
+      dotY = ringY = mouseY;
+    }
+  });
+
+  // Ocultar al salir de la ventana
+  document.addEventListener("mouseleave", function () {
+    dot.style.opacity = "0";
+    ring.style.opacity = "0";
+    visible = false;
+  });
+
+  // Agrandar anillo sobre elementos interactivos
+  const interactiveSelector =
+    "a, button, [data-event-card], .calendario__card-link, input, select, textarea, label";
+
+  document.addEventListener("mouseover", function (e) {
+    if (e.target.closest(interactiveSelector)) {
+      ring.classList.add("is-hovering");
+    }
+  });
+
+  document.addEventListener("mouseout", function (e) {
+    if (e.target.closest(interactiveSelector)) {
+      ring.classList.remove("is-hovering");
+    }
+  });
+
+  // Animación de ambos con lerp — anillo más rápido, punto más lento
+  function animate() {
+    ringX += (mouseX - ringX) * LERP_RING;
+    ringY += (mouseY - ringY) * LERP_RING;
+    ring.style.transform =
+      "translate(" + ringX + "px, " + ringY + "px) translate(-50%, -50%)";
+
+    dotX += (mouseX - dotX) * LERP_DOT;
+    dotY += (mouseY - dotY) * LERP_DOT;
+    dot.style.transform =
+      "translate(" + dotX + "px, " + dotY + "px) translate(-50%, -50%)";
+
+    requestAnimationFrame(animate);
+  }
+
+  animate();
+});
