@@ -96,14 +96,18 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   }
 
-  // Permitir scroll con rueda del mouse dentro del mega menú
-  // sin que se propague a Lenis
+  // Permitir scroll dentro del mega menú
+  // Desktop: wheel
+  // Mobile: drag táctil vertical
   const megaMenuInner = document.querySelector(".mega-menu__inner");
+
   if (megaMenuInner) {
+    // ----- DESKTOP / TRACKPAD -----
     megaMenuInner.addEventListener(
       "wheel",
       function (e) {
         if (!menuOpen) return;
+
         e.stopPropagation();
 
         const scrollable = megaMenuInner;
@@ -111,16 +115,42 @@ document.addEventListener("DOMContentLoaded", function () {
         const top = scrollable.scrollTop;
         const maxScroll = scrollable.scrollHeight - scrollable.clientHeight;
 
-        // Prevenir scroll del sitio solo si el menú puede scrollear en esa dirección
         if ((delta > 0 && top < maxScroll) || (delta < 0 && top > 0)) {
           e.preventDefault();
-          scrollable.scrollTo({
-            top: top + delta,
-            behavior: "smooth",
-          });
+          scrollable.scrollTop = top + delta;
         }
       },
       { passive: false },
+    );
+
+    // ----- MOBILE TOUCH -----
+    let touchStartY = 0;
+    let startScrollTop = 0;
+
+    megaMenuInner.addEventListener(
+      "touchstart",
+      function (e) {
+        if (!menuOpen) return;
+
+        const touch = e.touches[0];
+        touchStartY = touch.clientY;
+        startScrollTop = megaMenuInner.scrollTop;
+      },
+      { passive: true },
+    );
+
+    megaMenuInner.addEventListener(
+      "touchmove",
+      function (e) {
+        if (!menuOpen) return;
+
+        const touch = e.touches[0];
+        const deltaY = touchStartY - touch.clientY;
+
+        megaMenuInner.scrollTop = startScrollTop + deltaY;
+        e.stopPropagation();
+      },
+      { passive: true },
     );
   }
 
@@ -718,4 +748,568 @@ document.addEventListener("DOMContentLoaded", function () {
   }
 
   animate();
+});
+
+/* =========================
+   SALON DETAIL — Slider de imágenes
+   Swiper con flechas circulares y dots en mobile
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const sliderEl = document.querySelector(".salon-detail__slider");
+  if (!sliderEl) return;
+
+  new Swiper(".salon-detail__slider", {
+    loop: true,
+    speed: 700,
+    effect: "fade",
+    fadeEffect: { crossFade: true },
+    navigation: {
+      prevEl: ".salon-detail__btn--prev",
+      nextEl: ".salon-detail__btn--next",
+    },
+    pagination: {
+      el: ".salon-detail__pagination",
+      clickable: true,
+    },
+  });
+});
+
+/* =========================
+   PLANTA ALTA — Plano General mobile + Dropdown salones
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  // Botón VER PLANTA ALTA — mobile con visor zoom + pan
+  const verPlanoBtn = document.getElementById("verPlanoBtn");
+  const planoMobileImg = document.getElementById("planoMobileImg");
+  const planoViewer = document.getElementById("planoViewer");
+  const planoImg = document.getElementById("planoViewerImg");
+  const zoomInBtn = document.getElementById("planoZoomIn");
+  const zoomOutBtn = document.getElementById("planoZoomOut");
+
+  if (verPlanoBtn && planoMobileImg) {
+    verPlanoBtn.addEventListener("click", function () {
+      const isOpen = planoMobileImg.classList.toggle("is-open");
+      planoMobileImg.setAttribute("aria-hidden", !isOpen);
+      verPlanoBtn.textContent = isOpen
+        ? "OCULTAR PLANTA ALTA"
+        : "VER PLANTA ALTA";
+      if (isOpen) initViewer();
+    });
+  }
+
+  function initViewer() {
+    if (!planoViewer || !planoImg) return;
+
+    let scale = 1;
+    let originX = 0;
+    let originY = 0;
+    const MIN_SCALE = 1;
+    const MAX_SCALE = 4;
+    const ZOOM_STEP = 0.4;
+
+    function clamp(val, min, max) {
+      return Math.max(min, Math.min(max, val));
+    }
+
+    function applyTransform() {
+      // Limitar pan para que la imagen no salga del contenedor
+      const viewerW = planoViewer.offsetWidth;
+      const viewerH = planoViewer.offsetHeight;
+      const imgW = planoImg.naturalWidth || planoImg.offsetWidth;
+      const imgH = planoImg.naturalHeight || planoImg.offsetHeight;
+      const scaledW = imgW * scale;
+      const scaledH = imgH * scale;
+
+      const maxX = 0;
+      const minX = Math.min(0, viewerW - scaledW);
+      const maxY = 0;
+      const minY = Math.min(0, viewerH - scaledH);
+
+      originX = clamp(originX, minX, maxX);
+      originY = clamp(originY, minY, maxY);
+
+      planoImg.style.transform =
+        "translate(" + originX + "px, " + originY + "px) scale(" + scale + ")";
+    }
+
+    function zoomTo(newScale, focalX, focalY) {
+      // Zoom hacia el punto focal
+      const prevScale = scale;
+      scale = clamp(newScale, MIN_SCALE, MAX_SCALE);
+      const ratio = scale / prevScale;
+      originX = focalX - ratio * (focalX - originX);
+      originY = focalY - ratio * (focalY - originY);
+      applyTransform();
+    }
+
+    // --- Botones + / - ---
+    if (zoomInBtn) {
+      zoomInBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const cx = planoViewer.offsetWidth / 2;
+        const cy = planoViewer.offsetHeight / 2;
+        zoomTo(scale + ZOOM_STEP, cx, cy);
+      });
+    }
+    if (zoomOutBtn) {
+      zoomOutBtn.addEventListener("click", function (e) {
+        e.stopPropagation();
+        const cx = planoViewer.offsetWidth / 2;
+        const cy = planoViewer.offsetHeight / 2;
+        zoomTo(scale - ZOOM_STEP, cx, cy);
+        if (scale <= MIN_SCALE) {
+          originX = 0;
+          originY = 0;
+          applyTransform();
+        }
+      });
+    }
+
+    // --- Doble tap para zoom ---
+    let lastTap = 0;
+    planoViewer.addEventListener("touchend", function (e) {
+      const now = Date.now();
+      if (now - lastTap < 300 && e.changedTouches.length === 1) {
+        const rect = planoViewer.getBoundingClientRect();
+        const fx = e.changedTouches[0].clientX - rect.left;
+        const fy = e.changedTouches[0].clientY - rect.top;
+        zoomTo(scale > MIN_SCALE ? MIN_SCALE : 2.2, fx, fy);
+        if (scale <= MIN_SCALE) {
+          originX = 0;
+          originY = 0;
+          applyTransform();
+        }
+      }
+      lastTap = now;
+    });
+
+    // --- Pan con 1 dedo ---
+    let isDragging = false;
+    let dragStartX = 0,
+      dragStartY = 0;
+    let startOriginX = 0,
+      startOriginY = 0;
+
+    planoViewer.addEventListener(
+      "touchstart",
+      function (e) {
+        if (e.touches.length === 1) {
+          isDragging = true;
+          dragStartX = e.touches[0].clientX;
+          dragStartY = e.touches[0].clientY;
+          startOriginX = originX;
+          startOriginY = originY;
+          lastPinchDist = null;
+        }
+      },
+      { passive: true },
+    );
+
+    planoViewer.addEventListener(
+      "touchmove",
+      function (e) {
+        if (e.touches.length === 2) {
+          // --- Pinch zoom ---
+          isDragging = false;
+          const t1 = e.touches[0],
+            t2 = e.touches[1];
+          const dist = Math.hypot(
+            t2.clientX - t1.clientX,
+            t2.clientY - t1.clientY,
+          );
+          if (lastPinchDist !== null) {
+            const rect = planoViewer.getBoundingClientRect();
+            const fx = (t1.clientX + t2.clientX) / 2 - rect.left;
+            const fy = (t1.clientY + t2.clientY) / 2 - rect.top;
+            const newScale = scale * (dist / lastPinchDist);
+            zoomTo(newScale, fx, fy);
+          }
+          lastPinchDist = dist;
+          e.preventDefault();
+        } else if (e.touches.length === 1 && isDragging) {
+          const dx = e.touches[0].clientX - dragStartX;
+          const dy = e.touches[0].clientY - dragStartY;
+          originX = startOriginX + dx;
+          originY = startOriginY + dy;
+          applyTransform();
+          e.preventDefault();
+        }
+      },
+      { passive: false },
+    );
+
+    planoViewer.addEventListener("touchend", function () {
+      if (e.touches && e.touches.length < 2) lastPinchDist = null;
+      isDragging = false;
+    });
+
+    // --- Pan con mouse (desktop) ---
+    planoViewer.addEventListener("mousedown", function (e) {
+      isDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      startOriginX = originX;
+      startOriginY = originY;
+      planoViewer.style.cursor = "grabbing";
+    });
+    window.addEventListener("mousemove", function (e) {
+      if (!isDragging) return;
+      originX = startOriginX + (e.clientX - dragStartX);
+      originY = startOriginY + (e.clientY - dragStartY);
+      applyTransform();
+    });
+    window.addEventListener("mouseup", function () {
+      isDragging = false;
+      planoViewer.style.cursor = "grab";
+    });
+
+    // Wheel zoom en desktop
+    planoViewer.addEventListener(
+      "wheel",
+      function (e) {
+        e.preventDefault();
+        const rect = planoViewer.getBoundingClientRect();
+        const fx = e.clientX - rect.left;
+        const fy = e.clientY - rect.top;
+        const delta = e.deltaY > 0 ? -ZOOM_STEP : ZOOM_STEP;
+        zoomTo(scale + delta, fx, fy);
+      },
+      { passive: false },
+    );
+
+    var lastPinchDist = null;
+
+    // Init: esperar a que cargue la imagen para centrar
+    function resetView() {
+      scale = 1.6; // zoom inicial para que se vea grande
+      originX = -(planoImg.offsetWidth * 0.6) / 2;
+      originY = 0;
+      applyTransform();
+    }
+
+    if (planoImg.complete) {
+      resetView();
+    } else {
+      planoImg.addEventListener("load", resetView, { once: true });
+    }
+  }
+
+  // Dropdown mobile — mostrar salon seleccionado
+  const salonSelect = document.getElementById("salonSelect");
+  const fichas = document.querySelectorAll(".salon-ficha");
+  if (!salonSelect || !fichas.length) return;
+
+  function showSalon(id) {
+    fichas.forEach(function (ficha) {
+      if (!id) {
+        ficha.classList.remove("is-visible");
+      } else {
+        ficha.classList.toggle("is-visible", ficha.dataset.salonId === id);
+      }
+    });
+  }
+
+  salonSelect.addEventListener("change", function () {
+    var selected = this.value;
+    showSalon(selected);
+    // Siempre volver al placeholder para que el select invite a seguir eligiendo
+    this.value = "";
+  });
+
+  // En desktop mostrar todas; en mobile pre-seleccionar el primero
+  function handleResize() {
+    const isDesktop = window.matchMedia("(min-width: 992px)").matches;
+    if (isDesktop) {
+      fichas.forEach(function (ficha) {
+        ficha.style.display = "";
+      });
+      salonSelect.value = "";
+    } else {
+      // Mostrar el primer salón automáticamente, select siempre en placeholder
+      const firstOption = salonSelect.querySelector(
+        "option[value]:not([value=''])",
+      );
+      if (firstOption) {
+        showSalon(firstOption.value);
+      }
+      salonSelect.value = "";
+    }
+  }
+
+  window.addEventListener("resize", handleResize);
+  handleResize();
+});
+
+/* =========================
+   MODAL FOTOS — Galería por salón
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  const modal = document.getElementById("fotosModal");
+  const overlay = document.getElementById("fotosModalOverlay");
+  const closeBtn = document.getElementById("fotosModalClose");
+  const wrapper = document.getElementById("fotosModalWrapper");
+  if (!modal || !wrapper) return;
+
+  let modalSwiper = null;
+
+  function openModal(fotos) {
+    // Insertar imágenes
+    wrapper.innerHTML = fotos
+      .map(function (src) {
+        return (
+          '<div class="swiper-slide"><img src="' +
+          src +
+          '" alt="Foto salón Metropolitan Santiago" loading="lazy" /></div>'
+        );
+      })
+      .join("");
+
+    modal.classList.add("is-open");
+    modal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("menu-open"); // bloquea scroll
+
+    // Inicializar Swiper del modal
+    if (modalSwiper) modalSwiper.destroy(true, true);
+    modalSwiper = new Swiper(".fotos-modal__slider", {
+      loop: fotos.length > 1,
+      speed: 600,
+      navigation: {
+        prevEl: ".fotos-modal__btn--prev",
+        nextEl: ".fotos-modal__btn--next",
+      },
+      pagination: {
+        el: ".fotos-modal__pagination",
+        clickable: true,
+      },
+    });
+  }
+
+  function closeModal() {
+    modal.classList.remove("is-open");
+    modal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("menu-open");
+    if (modalSwiper) {
+      modalSwiper.destroy(true, true);
+      modalSwiper = null;
+    }
+    wrapper.innerHTML = "";
+  }
+
+  // Abrir al click en VER FOTOS
+  document.addEventListener("click", function (e) {
+    const btn = e.target.closest(".ver-fotos-btn");
+    if (!btn) return;
+    e.preventDefault();
+    const fotos = btn.dataset.fotos.split(",").map(function (s) {
+      return s.trim();
+    });
+    openModal(fotos);
+  });
+
+  // Cerrar
+  if (closeBtn) closeBtn.addEventListener("click", closeModal);
+  if (overlay) overlay.addEventListener("click", closeModal);
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeModal();
+  });
+});
+
+/* =========================
+   CALENDARIO — Filtros, búsqueda en vivo y paginación
+   - Búsqueda en vivo mientras se escribe
+   - Filtro por tipo de evento (select)
+   - Filtro por mes (select)
+   - Botón APLICAR FILTROS
+   - Paginación de 6 en 6 con botón "Ver más"
+   - Título dinámico según filtro activo
+   WP: reemplazar por AJAX + WP_Query
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  var buscarInput = document.getElementById("calBuscar");
+  var tipoSelect = document.getElementById("calTipo");
+  var mesSelect = document.getElementById("calMes");
+  var aplicarBtn = document.getElementById("calAplicar");
+  var verMasBtn = document.getElementById("calVerMas");
+  var verMasWrap = document.getElementById("calVerMasWrap");
+  var emptyMsg = document.getElementById("calEmpty");
+  var tituloEl = document.getElementById("calTituloSeccion");
+
+  if (!document.getElementById("calGrid")) return;
+
+  var mesLabels = {
+    "2026-03": "MARZO 2026",
+    "2026-04": "ABRIL 2026",
+    "2026-05": "MAYO 2026",
+    "2026-06": "JUNIO 2026",
+  };
+
+  var PAGE_SIZE = 6;
+  var visibleCards = [];
+  var shown = 0;
+
+  var allCards = Array.from(document.querySelectorAll(".cal-card"));
+
+  function actualizarTitulo() {
+    if (!tituloEl) return;
+    var mes = mesSelect ? mesSelect.value : "";
+    var tipo = tipoSelect ? tipoSelect.value : "";
+    var buscar = buscarInput ? buscarInput.value.trim() : "";
+
+    // Solo mostrar el titulo si hay un filtro activo
+    var hayFiltro = mes || tipo || buscar;
+
+    if (!hayFiltro) {
+      tituloEl.classList.remove("is-visible");
+      tituloEl.textContent = "";
+      return;
+    }
+
+    tituloEl.classList.add("is-visible");
+
+    if (mes && mesLabels[mes]) {
+      tituloEl.textContent = mesLabels[mes];
+    } else if (tipo) {
+      tituloEl.textContent = tipo.charAt(0).toUpperCase() + tipo.slice(1);
+    } else if (buscar) {
+      tituloEl.textContent = "Búsqueda: " + buscar;
+    }
+  }
+
+  function filtrarCards() {
+    var buscar = buscarInput ? buscarInput.value.toLowerCase().trim() : "";
+    var tipo = tipoSelect ? tipoSelect.value.toLowerCase() : "";
+    var mes = mesSelect ? mesSelect.value : "";
+
+    visibleCards = allCards.filter(function (card) {
+      var tituloCard = (card.dataset.titulo || "").toLowerCase();
+      var tipoCard = (card.dataset.tipo || "").toLowerCase();
+      var fechaCard = card.dataset.fecha || "";
+
+      var okBuscar = !buscar || tituloCard.includes(buscar);
+      var okTipo = !tipo || tipoCard === tipo;
+      var okMes = !mes || fechaCard === mes;
+
+      return okBuscar && okTipo && okMes;
+    });
+  }
+
+  function renderCards() {
+    allCards.forEach(function (card) {
+      card.style.display = "none";
+    });
+
+    visibleCards.slice(0, shown).forEach(function (card) {
+      card.style.display = "";
+    });
+
+    if (emptyMsg) {
+      emptyMsg.hidden = visibleCards.length > 0;
+    }
+
+    if (verMasWrap) {
+      verMasWrap.style.display = shown < visibleCards.length ? "" : "none";
+    }
+
+    // Notificar a Lenis que el DOM cambió para que recalcule la altura
+    setTimeout(function () {
+      if (window.lenisInstance) {
+        window.lenisInstance.resize();
+      }
+    }, 50);
+  }
+
+  function aplicar() {
+    filtrarCards();
+    shown = Math.min(PAGE_SIZE, visibleCards.length);
+    actualizarTitulo();
+    renderCards();
+  }
+
+  // Inicializar
+  aplicar();
+
+  // Búsqueda en vivo mientras escribe
+  if (buscarInput) {
+    buscarInput.addEventListener("input", function () {
+      aplicar();
+    });
+  }
+
+  // Botón APLICAR FILTROS
+  if (aplicarBtn) {
+    aplicarBtn.addEventListener("click", function () {
+      aplicar();
+    });
+  }
+
+  // Cambio en select tipo — aplica inmediato
+  if (tipoSelect) {
+    tipoSelect.addEventListener("change", function () {
+      aplicar();
+    });
+  }
+
+  // Cambio en select mes — aplica inmediato
+  if (mesSelect) {
+    mesSelect.addEventListener("change", function () {
+      aplicar();
+    });
+  }
+
+  // Ver más — carga 6 más
+  if (verMasBtn) {
+    verMasBtn.addEventListener("click", function () {
+      shown = Math.min(shown + PAGE_SIZE, visibleCards.length);
+      renderCards();
+    });
+  }
+});
+
+/* =========================
+   EVENTO — TE PUEDE INTERESAR
+   Dots de paginación para el slider mobile horizontal
+========================= */
+document.addEventListener("DOMContentLoaded", function () {
+  var slider = document.getElementById("evRelacionadosSlider");
+  var dotsWrap = document.getElementById("evRelacionadosDots");
+  if (!slider || !dotsWrap) return;
+
+  var cards = Array.from(slider.querySelectorAll(".ev-relacionados__card"));
+  if (!cards.length) return;
+
+  // Generar dots
+  var dots = cards.map(function (_, i) {
+    var btn = document.createElement("button");
+    btn.className = "ev-relacionados__dot" + (i === 0 ? " is-active" : "");
+    btn.setAttribute("aria-label", "Evento " + (i + 1));
+    btn.addEventListener("click", function () {
+      cards[i].scrollIntoView({
+        behavior: "smooth",
+        block: "nearest",
+        inline: "start",
+      });
+    });
+    dotsWrap.appendChild(btn);
+    return btn;
+  });
+
+  // Actualizar dot activo al hacer scroll
+  var observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          var idx = cards.indexOf(entry.target);
+          dots.forEach(function (d) {
+            d.classList.remove("is-active");
+          });
+          if (dots[idx]) dots[idx].classList.add("is-active");
+        }
+      });
+    },
+    { root: slider, threshold: 0.6 },
+  );
+
+  cards.forEach(function (card) {
+    observer.observe(card);
+  });
 });

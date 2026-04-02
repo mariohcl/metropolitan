@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#cc2b21" />
+    <meta name="msapplication-TileColor" content="#cc2b21" />
+
+    <!-- =====================
+         SEO PRIMARIO
+         WP: the_title() + yoast/rankmath meta
+    ===================== -->
+    <title>Fiestas One | Metropolitan Santiago Convention & Event Center</title>
+    <meta
+      name="description"
+      content="Fiestas One en Metropolitan Santiago. 05 de Marzo / 21:00 HRS. Compra tus tickets aquí."
+    />
+    <meta name="author" content="Metropolitan Santiago" />
+    <meta name="robots" content="index, follow" />
+    <link
+      rel="canonical"
+      href="https://www.metropolitansantiago.cl/eventos/fiestas-one"
+    />
+
+    <!-- PERFORMANCE -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com" />
+    <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <noscript
+      ><link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    /></noscript>
+
+    <!-- Swiper CSS -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+
+    <!-- Main CSS -->
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  </head>
+  <body>
+    <a href="#main-content" class="skip-nav">Saltar al contenido</a>
+
+    <header class="site-header site-header--solid" id="siteHeader">
+      <div class="site-header__inner">
+        <a
+          href="#"
+          class="site-header__brand"
+          aria-label="Metropolitan Santiago"
+        >
+          <img
+            src="assets/img/Logo-MET.png"
+            alt="Metropolitan Santiago"
+            title="Metropolitan Santiago"
+            width="200"
+            height="auto"
+            loading="eager"
+            class="site-header__logo"
+          />
+        </a>
+
+        <nav
+          class="site-header__nav site-nav"
+          aria-label="Navegación principal"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="quienes-somos"
+              >
+                Quiénes Somos
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="espacios"
+              >
+                Espacios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link is-active"
+                data-menu-trigger="calendario"
+              >
+                Calendario
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="tipo-evento"
+              >
+                Tipo de Evento
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="servicios"
+              >
+                Servicios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="sustentabilidad"
+              >
+                Sustentabilidad
+              </button>
+            </li>
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <div class="site-header__langs" aria-label="Selector de idioma">
+            <a href="#" class="site-header__lang">ESP</a>
+            <a href="#" class="site-header__lang">ING</a>
+          </div>
+          <div class="site-header__actions-row">
+            <a href="#" class="site-header__cta">COTIZA AQUÍ</a>
+            <button
+              class="site-header__toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="megaMenu"
+            >
+              <span></span><span></span><span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-menu" id="megaMenu" aria-hidden="true">
+        <div class="mega-menu__inner">
+          <div class="mega-menu__panel">
+            <button
+              class="mega-menu__close"
+              id="megaMenuClose"
+              type="button"
+              aria-label="Cerrar menú"
+            >
+              <span></span><span></span>
+            </button>
+            <div class="mega-menu__grid">
+              <div class="mega-menu__social">
+                <h3 class="mega-menu__title">RRSS</h3>
+                <div class="mega-menu__social-links">
+                  <a href="#" aria-label="Instagram"
+                    ><i class="fa-brands fa-instagram"></i
+                  ></a>
+                  <a href="#" aria-label="LinkedIn"
+                    ><i class="fa-brands fa-linkedin-in"></i
+                  ></a>
+                  <a href="#" aria-label="YouTube"
+                    ><i class="fa-brands fa-youtube"></i
+                  ></a>
+                  <a href="#" aria-label="WhatsApp"
+                    ><i class="fa-brands fa-whatsapp"></i
+                  ></a>
+                </div>
+              </div>
+              <div class="mega-menu__group" data-menu-section="quienes-somos">
+                <h3 class="mega-menu__title">Quiénes Somos</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="#">GL events</a></li>
+                  <li><a href="#">Metropolitan Santiago</a></li>
+                  <li><a href="#">Santiago</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__group" data-menu-section="espacios">
+                <h3 class="mega-menu__title">Espacios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="#">Landing Salones</a></li>
+                  <li><a href="#">Planta alta</a></li>
+                  <li><a href="#">Planta baja</a></li>
+                  <li><a href="#">360</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__group" data-menu-section="calendario">
+                <h3 class="mega-menu__title">Calendario</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="calendario.html">Nuestros Eventos</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__group" data-menu-section="tipo-evento">
+                <h3 class="mega-menu__title">Tipo de Evento</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="#">Corporativo</a></li>
+                  <li><a href="#">Entertainment</a></li>
+                  <li><a href="#">Mice</a></li>
+                  <li><a href="#">Ferias</a></li>
+                  <li><a href="#">Celebraciones</a></li>
+                  <li><a href="#">Novios</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__group" data-menu-section="servicios">
+                <h3 class="mega-menu__title">Servicios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="#">Gastronomía</a></li>
+                  <li><a href="#">Audiovisual</a></li>
+                </ul>
+              </div>
+              <div class="mega-menu__group" data-menu-section="sustentabilidad">
+                <h3 class="mega-menu__title">Sustentabilidad</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="#">&nbsp;</a></li>
+                </ul>
+              </div>
+              <aside class="mega-menu__feature">
+                <img
+                  src="assets/img/banner.jpg"
+                  alt="Celebraciones especiales"
+                />
+                <div class="mega-menu__feature-content">
+                  <h3 class="mega-menu__title">
+                    CELEBRACIONES<br />ESPECIALES
+                  </h3>
+                  <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content" class="has-solid-header">
+      <!-- =====================
+           EVENTO DETALLE
+           WP: single-evento.php
+           Datos desde CPT 'evento' + custom fields ACF
+      ===================== -->
+      <section class="ev-detalle" aria-labelledby="evDetalleTitulo">
+        <div class="ev-detalle__container">
+          <!-- Columna izquierda: info -->
+          <div class="ev-detalle__body">
+            <!-- Breadcrumb — WP: breadcrumb_trail() o Yoast breadcrumbs -->
+            <nav class="ev-detalle__breadcrumb" aria-label="Ruta de navegación">
+              <ol class="ev-detalle__breadcrumb-list">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="calendario.html">Nuestros eventos</a></li>
+                <!-- WP: get_term($tipo_evento) -->
+                <li><span>Conciertos</span></li>
+              </ol>
+            </nav>
+
+            <!-- Título — WP: the_title() -->
+            <h1 class="ev-detalle__titulo" id="evDetalleTitulo">FIESTAS ONE</h1>
+
+            <!-- Fecha/hora — WP: get_post_meta($id, '_event_date') -->
+            <p class="ev-detalle__fecha">05 DE MARZO / 21:00 HRS.</p>
+
+            <!-- Botón tickets — WP: get_post_meta($id, '_ticket_url') -->
+            <a
+              href="#"
+              class="ev-detalle__tickets"
+              target="_blank"
+              rel="noopener"
+              aria-label="Comprar tickets para Fiestas One"
+            >
+              <span>COMPRAR TICKETS</span>
+              <span class="ev-detalle__tickets-icon" aria-hidden="true">
+                <i class="fa-solid fa-ticket"></i>
+              </span>
+            </a>
+
+            <!-- Descripción — WP: the_content() -->
+            <div class="ev-detalle__descripcion">
+              <p>
+                Lorem ipsum dolor sit amet, consectetuer adipiscing elit, sed
+                diam nonummy nibh euismod tincidunt ut laoreet dolore magna
+                aliquam erat volutpat. Ut wisi enim ad minim veniam, quis
+                nostrud exerci tation ullamcorper suscipit lobortis nisl ut
+                aliquip ex ea commodo consequat.
+              </p>
+            </div>
+          </div>
+
+          <!-- Columna derecha: imagen principal -->
+          <!-- WP: get_the_post_thumbnail() o ACF gallery -->
+          <div class="ev-detalle__media">
+            <img
+              src="assets/img/evento-01.jpg"
+              alt="Fiestas One en Metropolitan Santiago"
+              title="Fiestas One – Metropolitan Santiago"
+              class="ev-detalle__img"
+              loading="eager"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           TE PUEDE INTERESAR
+           WP: WP_Query con misma taxonomy tipo_evento, excluir post actual
+           En mobile: scroll horizontal nativo (no Swiper, más liviano)
+      ===================== -->
+      <section class="ev-relacionados" aria-labelledby="evRelacionadosTitulo">
+        <div class="ev-relacionados__container">
+          <h2 class="ev-relacionados__titulo" id="evRelacionadosTitulo">
+            TE PUEDE INTERESAR
+          </h2>
+
+          <!-- Slider — desktop: grid 3 cols / mobile: scroll horizontal -->
+          <div class="ev-relacionados__slider" id="evRelacionadosSlider">
+            <!-- CARD 1 — WP: start_loop -->
+            <article class="cal-card ev-relacionados__card">
+              <a
+                href="evento-detalle.html"
+                class="cal-card__link"
+                aria-label="Tributo The Beatles — Ver más"
+              >
+                <div class="cal-card__media">
+                  <img
+                    src="assets/img/evento-04.jpg"
+                    alt="Tributo The Beatles The Beats"
+                    title="Tributo The Beatles The Beats – 21 de marzo 2026"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cal-card__body">
+                  <p class="cal-card__fecha">21 DE MARZO / 21:00 HRS.</p>
+                  <h3 class="cal-card__titulo">
+                    TRIBUTO THE BEATLES THE BEATS
+                  </h3>
+                  <span class="cal-card__ver-mas"
+                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
+                  >
+                </div>
+              </a>
+              <a
+                href="#"
+                class="cal-card__tickets"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>COMPRAR TICKETS</span>
+                <span class="cal-card__tickets-icon" aria-hidden="true"
+                  ><i class="fa-solid fa-ticket"></i
+                ></span>
+              </a>
+            </article>
+
+            <!-- CARD 2 -->
+            <article class="cal-card ev-relacionados__card">
+              <a
+                href="evento-detalle.html"
+                class="cal-card__link"
+                aria-label="KO — Ver más"
+              >
+                <div class="cal-card__media">
+                  <img
+                    src="assets/img/evento-02.jpg"
+                    alt="KO en Metropolitan Santiago"
+                    title="KO – 7 de marzo 2026"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cal-card__body">
+                  <p class="cal-card__fecha">07 DE MARZO / 21:00 HRS.</p>
+                  <h3 class="cal-card__titulo">KO</h3>
+                  <span class="cal-card__ver-mas"
+                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
+                  >
+                </div>
+              </a>
+              <a
+                href="#"
+                class="cal-card__tickets"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>COMPRAR TICKETS</span>
+                <span class="cal-card__tickets-icon" aria-hidden="true"
+                  ><i class="fa-solid fa-ticket"></i
+                ></span>
+              </a>
+            </article>
+
+            <!-- CARD 3 -->
+            <article class="cal-card ev-relacionados__card">
+              <a
+                href="evento-detalle.html"
+                class="cal-card__link"
+                aria-label="Congreso ACADES — Ver más"
+              >
+                <div class="cal-card__media">
+                  <img
+                    src="assets/img/evento-03.jpg"
+                    alt="Congreso ACADES 2026 en Metropolitan Santiago"
+                    title="Congreso ACADES 2026 – 17 al 19 de marzo 2026"
+                    loading="lazy"
+                  />
+                </div>
+                <div class="cal-card__body">
+                  <p class="cal-card__fecha">17 AL 19 DE MARZO / 21:00 HRS.</p>
+                  <h3 class="cal-card__titulo">CONGRESO ACADES 2026</h3>
+                  <span class="cal-card__ver-mas"
+                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
+                  >
+                </div>
+              </a>
+              <a
+                href="#"
+                class="cal-card__tickets"
+                target="_blank"
+                rel="noopener"
+              >
+                <span>COMPRAR TICKETS</span>
+                <span class="cal-card__tickets-icon" aria-hidden="true"
+                  ><i class="fa-solid fa-ticket"></i
+                ></span>
+              </a>
+            </article>
+            <!-- WP: end_loop -->
+          </div>
+          <!-- /#evRelacionadosSlider -->
+
+          <!-- Dots mobile — generados por JS -->
+          <div
+            class="ev-relacionados__dots"
+            id="evRelacionadosDots"
+            aria-hidden="true"
+          ></div>
+
+          <!-- Botón Ver más — alineado a la derecha en desktop, centrado en mobile -->
+          <div class="ev-relacionados__footer">
+            <a href="calendario.html" class="ev-relacionados__btn">
+              <span>VER MÁS</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <div class="site-footer__col site-footer__col--brand" data-animate>
+          <a
+            href="#"
+            class="site-footer__brand"
+            aria-label="Metropolitan Santiago"
+          >
+            <img
+              src="assets/img/logo-met-footer.png"
+              alt="Metropolitan Santiago Convention & Event Center"
+              title="Metropolitan Santiago"
+              class="site-footer__logo"
+              loading="lazy"
+            />
+          </a>
+          <address class="site-footer__address">
+            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,<br />
+            Santiago | Chile<br />
+            Tel: <a href="tel:+56442057500">+56442057500</a><br />
+            <a href="mailto:info@metropolitansantiago.cl"
+              >info@metropolitansantiago.cl</a
+            >
+          </address>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--nav"
+          data-animate
+          data-delay="100"
+        >
+          <div class="site-footer__social">
+            <h3 class="site-footer__label">RRSS</h3>
+            <div class="site-footer__social-links">
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="site-footer__social-link"
+                ><i class="fa-brands fa-instagram"></i
+              ></a>
+              <a href="#" aria-label="LinkedIn" class="site-footer__social-link"
+                ><i class="fa-brands fa-linkedin-in"></i
+              ></a>
+              <a href="#" aria-label="YouTube" class="site-footer__social-link"
+                ><i class="fa-brands fa-youtube"></i
+              ></a>
+              <a href="#" aria-label="WhatsApp" class="site-footer__social-link"
+                ><i class="fa-brands fa-whatsapp"></i
+              ></a>
+            </div>
+          </div>
+          <nav class="site-footer__menu" aria-label="Menú footer">
+            <h3 class="site-footer__label">MENÚ</h3>
+            <ul class="site-footer__menu-list">
+              <li><a href="#">Quiénes Somos</a></li>
+              <li><a href="#">Espacios</a></li>
+              <li><a href="calendario.html">Calendario</a></li>
+              <li><a href="#">Tipo de Evento</a></li>
+              <li><a href="#">Servicios</a></li>
+              <li><a href="#">Sustentabilidad</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--form"
+          data-animate
+          data-delay="200"
+        >
+          <h3 class="site-footer__label">FORMULARIO</h3>
+          <form class="site-footer__form" novalidate>
+            <div class="site-footer__field">
+              <input
+                type="text"
+                placeholder="Nombre y apellido"
+                class="site-footer__input"
+                aria-label="Nombre y apellido"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="email"
+                placeholder="Email"
+                class="site-footer__input"
+                aria-label="Email"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="tel"
+                placeholder="Teléfono"
+                class="site-footer__input"
+                aria-label="Teléfono"
+              />
+            </div>
+            <div class="site-footer__field">
+              <select
+                class="site-footer__input site-footer__select"
+                aria-label="Tipo de Evento"
+              >
+                <option value="" disabled selected>Tipo de Evento</option>
+                <option value="corporativo">Corporativo</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="congresos">Congresos</option>
+                <option value="ferias">Ferias</option>
+                <option value="celebraciones">Celebraciones</option>
+                <option value="novios">Novios</option>
+              </select>
+            </div>
+            <div class="site-footer__field">
+              <textarea
+                placeholder="Mensaje"
+                class="site-footer__input site-footer__textarea"
+                aria-label="Mensaje"
+                rows="4"
+              ></textarea>
+            </div>
+            <div class="site-footer__field">
+              <button type="submit" class="site-footer__submit">
+                <span>ENVIAR</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTop"
+      class="scroll-top"
+      type="button"
+      aria-label="Volver al inicio"
+      title="Volver al inicio"
+    >
+      <svg
+        class="scroll-top__svg"
+        viewBox="0 0 44 44"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+      >
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="rgba(255,255,255,0.2)"
+          stroke-width="2"
+        />
+        <circle
+          class="scroll-top__circle"
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="var(--color-red)"
+          stroke-width="2"
+          stroke-dasharray="125.66"
+          stroke-dashoffset="125.66"
+          stroke-linecap="round"
+          transform="rotate(-90 22 22)"
+        />
+      </svg>
+      <span class="scroll-top__arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>
