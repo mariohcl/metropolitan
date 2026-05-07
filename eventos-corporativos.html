@@ -1,0 +1,959 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#cc2b21" />
+    <title>
+      Eventos Corporativos | Metropolitan Santiago Convention & Event Center
+    </title>
+    <meta
+      name="description"
+      content="Eventos corporativos de estándar mundial en Metropolitan Santiago. Ubicado en Vitacura, el núcleo empresarial y gastronómico de la capital."
+    />
+    <link
+      rel="canonical"
+      href="https://www.metropolitansantiago.cl/eventos-corporativos"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  </head>
+  <body data-current-section="tipo-evento">
+    <a href="#main-content" class="skip-nav">Saltar al contenido</a>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a
+          href="index.html"
+          class="site-header__brand"
+          aria-label="Metropolitan Santiago"
+        >
+          <img
+            src="assets/img/Logo-MET.png"
+            alt="Metropolitan Santiago"
+            title="Metropolitan Santiago"
+            width="200"
+            height="auto"
+            loading="eager"
+            class="site-header__logo"
+          />
+        </a>
+        <nav
+          class="site-header__nav site-nav"
+          aria-label="Navegación principal"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="quienes-somos"
+              >
+                Quiénes Somos
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="espacios"
+              >
+                Espacios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="calendario"
+              >
+                Calendario
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link is-active"
+                data-menu-trigger="tipo-evento"
+              >
+                Tipo de Evento
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="servicios"
+              >
+                Servicios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="sustentabilidad"
+              >
+                Sustentabilidad
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <div class="site-header__langs" aria-label="Selector de idioma">
+            <a href="#" class="site-header__lang">ESP</a>
+            <a href="#" class="site-header__lang">ING</a>
+          </div>
+          <div class="site-header__actions-row">
+            <a href="#" class="site-header__cta">COTIZA AQUÍ</a>
+            <button
+              class="site-header__toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="megaMenu"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-menu" id="megaMenu" aria-hidden="true">
+        <div class="mega-menu__inner">
+          <div class="mega-menu__panel">
+            <button
+              class="mega-menu__close"
+              id="megaMenuClose"
+              type="button"
+              aria-label="Cerrar menú"
+            >
+              <span></span>
+              <span></span>
+            </button>
+            <div class="mega-menu__grid">
+              <div class="mega-menu__social">
+                <h3 class="mega-menu__title">RRSS</h3>
+                <div class="mega-menu__social-links">
+                  <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </a>
+                  <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                  </a>
+                  <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="mega-menu__group" data-menu-section="quienes-somos">
+                <h3 class="mega-menu__title">Quiénes Somos</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="quienes-somos.html">Quienes Somos</a></li>
+                  <li><a href="porque-santiago.html">¿Por qué Santiago?</a></li>
+                  <li><a href="valor.html">Valor</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="espacios">
+                <h3 class="mega-menu__title">Espacios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="salones.html">Salones</a></li>
+                  <li><a href="#">360</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="calendario">
+                <h3 class="mega-menu__title">Calendario</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="calendario.html">Eventos</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="tipo-evento">
+                <h3 class="mega-menu__title">Tipo de Evento</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="eventos-corporativos.html">Corporativo</a></li>
+                  <li><a href="entertainment.html">Entertainment</a></li>
+                  <li><a href="mice.html">Mice</a></li>
+                  <li><a href="ferias.html">Ferias</a></li>
+                  <li><a href="matrimonios.html">Novios</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="servicios">
+                <h3 class="mega-menu__title">Servicios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="gastronomia.html">Gastronomía</a></li>
+                  <li><a href="produccion.html">Producción y Tecnología</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="sustentabilidad">
+                <h3 class="mega-menu__title">Sustentabilidad</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
+                </ul>
+              </div>
+              <aside class="mega-menu__feature">
+                <img
+                  src="assets/img/banner.jpg"
+                  alt="Celebraciones especiales"
+                />
+                <div class="mega-menu__feature-content">
+                  <h3 class="mega-menu__title">
+                    CELEBRACIONES
+                    <br />
+                    ESPECIALES
+                  </h3>
+                  <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- =====================
+           HERO — slider con título abajo izq, línea, CTA + flechas
+           Mismo patrón que salones-hero
+      ===================== -->
+      <section
+        class="hero ec-hero"
+        aria-label="Eventos Corporativos Metropolitan Santiago"
+      >
+        <div class="swiper hero-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="hero-slide">
+                <div class="hero-slide__media">
+                  <img
+                    src="assets/img/ec-hero.jpg"
+                    alt="Eventos corporativos de estándar mundial en Metropolitan Santiago"
+                    title="Eventos Corporativos — Metropolitan Santiago"
+                    class="hero-media--image"
+                    loading="eager"
+                  />
+                </div>
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__container">
+                  <div class="hero-slide__content">
+                    <h1 class="hero-slide__title">
+                      EVENTOS CORPORATIVOS
+                      <br />
+                      DE ESTÁNDAR MUNDIAL
+                    </h1>
+                    <div class="hero-slide__bottom">
+                      <div class="hero-slide__line" aria-hidden="true"></div>
+                      <div class="hero-slide__footer">
+                        <a href="#" class="salones-hero__cta">
+                          <span>COTIZA TU EVENTO AQUÍ</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="hero-slide__controls">
+                          <button
+                            class="hero-slider__button hero-slider__button--prev"
+                            type="button"
+                            aria-label="Slide anterior"
+                          >
+                            <span aria-hidden="true">&#10094;</span>
+                          </button>
+                          <button
+                            class="hero-slider__button hero-slider__button--next"
+                            type="button"
+                            aria-label="Siguiente slide"
+                          >
+                            <span aria-hidden="true">&#10095;</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+
+            <div class="swiper-slide">
+              <article class="hero-slide">
+                <div class="hero-slide__media">
+                  <img
+                    src="assets/img/ec-hero-2.jpg"
+                    alt="Eventos corporativos Metropolitan Santiago"
+                    class="hero-media--image"
+                    loading="eager"
+                  />
+                </div>
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__container">
+                  <div class="hero-slide__content">
+                    <h2 class="hero-slide__title">
+                      EVENTOS CORPORATIVOS
+                      <br />
+                      DE ESTÁNDAR MUNDIAL
+                    </h2>
+                    <div class="hero-slide__bottom">
+                      <div class="hero-slide__line" aria-hidden="true"></div>
+                      <div class="hero-slide__footer">
+                        <a href="#" class="salones-hero__cta">
+                          <span>COTIZA TU EVENTO AQUÍ</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="hero-slide__controls">
+                          <button
+                            class="hero-slider__button hero-slider__button--prev"
+                            type="button"
+                            aria-label="Slide anterior"
+                          >
+                            <span aria-hidden="true">&#10094;</span>
+                          </button>
+                          <button
+                            class="hero-slider__button hero-slider__button--next"
+                            type="button"
+                            aria-label="Siguiente slide"
+                          >
+                            <span aria-hidden="true">&#10095;</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+          <div class="hero-slider__pagination"></div>
+        </div>
+      </section>
+
+      <!-- =====================
+           INTRO — título rojo izq + texto justificado, imagen derecha
+           Mismo patrón que salones-intro / qs-intro
+      ===================== -->
+      <section class="ec-intro" aria-labelledby="ecIntroTitulo">
+        <div class="ec-intro__container">
+          <div class="ec-intro__body" data-animate>
+            <h2 class="ec-intro__titulo" id="ecIntroTitulo">
+              PARA TODO
+              <br />
+              ESTILO DE
+              <br />
+              EVENTOS
+              <br />
+              CORPORATIVOS
+            </h2>
+            <p class="ec-intro__texto">
+              Ubicado en Vitacura, el núcleo empresarial y gastronómico de la
+              capital, METROPOLITAN SANTIAGO ofrece una respuesta de primer
+              nivel a las exigencias del mercado corporativo actual. Con acceso
+              expedito a autopistas, centros comerciales y al aeropuerto
+              internacional, garantizamos una conectividad total para tus
+              invitados.
+            </p>
+          </div>
+          <div class="ec-intro__media" data-animate data-delay="150">
+            <img
+              src="assets/img/ec-intro.jpg"
+              alt="Salón corporativo en Metropolitan Santiago"
+              title="Eventos Corporativos — Para todo estilo de eventos"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           POR QUÉ METROPOLITAN
+           Título centrado rojo + grid 2x2 B&W con botón VER MÁS + texto abajo
+      ===================== -->
+      <section class="ec-porque" aria-labelledby="ecPorqueTitulo">
+        <div class="ec-porque__container">
+          <header class="ec-porque__header" data-animate>
+            <h2 class="ec-porque__titulo" id="ecPorqueTitulo">
+              POR QUÉ
+              <br />
+              METROPOLITAN
+            </h2>
+          </header>
+
+          <div class="ec-porque__grid">
+            <article class="ec-porque__item" data-animate>
+              <div class="ec-porque__media">
+                <img
+                  src="assets/img/ec-infraestructura.jpg"
+                  alt="Infraestructura versátil Metropolitan Santiago"
+                  loading="lazy"
+                />
+                <div class="ec-porque__overlay"></div>
+                <button
+                  type="button"
+                  class="ec-porque__cta js-lightbox-open"
+                  data-images='["assets/img/lb-01.jpg","assets/img/lb-02.jpg","assets/img/lb-03.jpg","assets/img/lb-04.jpg"]'
+                  data-texts='["Gran salón principal con capacidad para 2.000 personas en formato auditorio. Equipado con tecnología audiovisual de última generación, iluminación escénica programable y acústica profesional para congresos y eventos corporativos de alto impacto.","Sala de reuniones ejecutiva con capacidad para 80 personas, equipada con sistema de videoconferencia 4K, pantallas interactivas y conectividad de alta velocidad para reuniones híbridas y presenciales.","Área de exposición de 3.500 m² con acceso directo desde estacionamiento cubierto. Ideal para ferias, lanzamientos de productos y exhibiciones con flujo de hasta 5.000 visitantes diarios.","Foyer de ingreso con iluminación natural y capacidad para cócteles de hasta 500 personas. Diseño arquitectónico que integra el entorno natural del Parque Metropolitano con el interior del recinto."]'
+                  data-title="Infraestructura Versátil"
+                >
+                  <span>VER MÁS</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <h3 class="ec-porque__item-titulo">
+                INFRAESTRUCTURA
+                <br />
+                VERSÁTIL
+              </h3>
+            </article>
+
+            <article class="ec-porque__item" data-animate data-delay="100">
+              <div class="ec-porque__media">
+                <img
+                  src="assets/img/ec-gastronomia.jpg"
+                  alt="Gastronomía de clase mundial Metropolitan Santiago"
+                  loading="lazy"
+                />
+                <div class="ec-porque__overlay"></div>
+                <button
+                  type="button"
+                  class="ec-porque__cta js-lightbox-open"
+                  data-images='["assets/img/lb-01.jpg","assets/img/lb-02.jpg","assets/img/lb-03.jpg","assets/img/lb-04.jpg"]'
+                  data-texts='["Menú de alta cocina diseñado por nuestros chefs para cada tipo de evento.","Servicio de bar completo con opciones alcohólicas y analcohólicas.","Coffee break con selección de snacks y bebidas premium.","Montaje gala con vajilla de primer nivel."]'
+                  data-title="Gastronomía de Clase Mundial"
+                >
+                  <span>VER MÁS</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <h3 class="ec-porque__item-titulo">
+                GASTRONOMÍA
+                <br />
+                DE CLASE MUNDIAL
+              </h3>
+            </article>
+
+            <article class="ec-porque__item" data-animate data-delay="150">
+              <div class="ec-porque__media">
+                <img
+                  src="assets/img/ec-audiovisual.jpg"
+                  alt="Técnica audiovisual de alto estándar junto a RLA LATAM"
+                  loading="lazy"
+                />
+                <div class="ec-porque__overlay"></div>
+                <button
+                  type="button"
+                  class="ec-porque__cta js-lightbox-open"
+                  data-images='["assets/img/lb-01.jpg","assets/img/lb-02.jpg","assets/img/lb-03.jpg","assets/img/lb-04.jpg"]'
+                  data-texts='["Sistema de sonido profesional con cobertura total del recinto.","Pantallas LED de alta resolución para presentaciones impactantes.","Iluminación escénica programable para cada tipo de evento.",""]'
+                  data-title="Técnica Audiovisual — RLA LATAM"
+                >
+                  <span>VER MÁS</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <h3 class="ec-porque__item-titulo">
+                TÉCNICA AUDIOVISUAL DE ALTO
+                <br />
+                ESTÁNDAR JUNTO A RLA LATAM
+              </h3>
+            </article>
+
+            <article class="ec-porque__item" data-animate data-delay="200">
+              <div class="ec-porque__media">
+                <img
+                  src="assets/img/ec-entorno.jpg"
+                  alt="Entorno y seguridad Metropolitan Santiago"
+                  loading="lazy"
+                />
+                <div class="ec-porque__overlay"></div>
+                <button
+                  type="button"
+                  class="ec-porque__cta js-lightbox-open"
+                  data-images='["assets/img/lb-01.jpg","assets/img/lb-02.jpg","assets/img/lb-03.jpg","assets/img/lb-04.jpg"]'
+                  data-texts='["16.595 m² de áreas verdes con gestión hídrica eficiente.","Acceso controlado con sistema de seguridad perimetral.","Estacionamiento para más de 500 vehículos con vigilancia 24/7.",""]'
+                  data-title="Entorno y Seguridad"
+                >
+                  <span>VER MÁS</span>
+                  <span aria-hidden="true">→</span>
+                </button>
+              </div>
+              <h3 class="ec-porque__item-titulo">
+                ENTORNO
+                <br />
+                Y SEGURIDAD
+              </h3>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           DESARROLLO Y VALORIZACIÓN
+           Título rojo centrado + texto centrado angosto
+      ===================== -->
+      <section class="ec-desarrollo" aria-labelledby="ecDesarrolloTitulo">
+        <div class="ec-desarrollo__container">
+          <header class="ec-desarrollo__header" data-animate>
+            <h2 class="ec-desarrollo__titulo" id="ecDesarrolloTitulo">
+              DESARROLLO Y VALORIZACIÓN
+              <br />
+              EN LOS DESTINOS
+            </h2>
+          </header>
+          <p class="ec-desarrollo__texto" data-animate data-delay="100">
+            Con una presencia consolidada en 28 destinos, utilizamos nuestra
+            sólida estructura comercial, experiencia especializada y amplia red
+            de contactos para promover los destinos en los que operamos.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================
+           BANNER — imagen full, título blanco Playfair centrado
+      ===================== -->
+      <section class="ec-banner" aria-label="Espacios diseñados para el éxito">
+        <div class="ec-banner__media">
+          <img
+            src="assets/img/ec-banner.jpg"
+            alt="Espacios diseñados para el éxito — Metropolitan Santiago"
+            class="ec-banner__img"
+            loading="lazy"
+          />
+          <div class="ec-banner__overlay"></div>
+        </div>
+        <div class="ec-banner__content" data-animate>
+          <h2 class="ec-banner__titulo">
+            ESPACIOS DISEÑADOS
+            <br />
+            PARA EL ÉXITO
+          </h2>
+        </div>
+      </section>
+
+      <!-- =====================
+           ESPACIOS — 3 cards: imagen + label abajo
+      ===================== -->
+      <section class="ec-espacios" aria-labelledby="ecEspaciosTitulo">
+        <div class="ec-espacios__container">
+          <div class="ec-espacios__grid">
+            <article class="ec-espacio" data-animate>
+              <a href="planta-alta.html" class="ec-espacio__link">
+                <div class="ec-espacio__media">
+                  <img
+                    src="assets/img/ec-planta-alta.jpg"
+                    alt="Planta Alta Metropolitan Santiago"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="ec-espacio__titulo">PLANTA ALTA</h3>
+              </a>
+            </article>
+
+            <article class="ec-espacio" data-animate data-delay="100">
+              <a href="#" class="ec-espacio__link">
+                <div class="ec-espacio__media">
+                  <img
+                    src="assets/img/ec-planta-baja.jpg"
+                    alt="Planta Baja Metropolitan Santiago"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="ec-espacio__titulo">PLANTA BAJA</h3>
+              </a>
+            </article>
+
+            <article class="ec-espacio" data-animate data-delay="150">
+              <a href="#" class="ec-espacio__link">
+                <div class="ec-espacio__media">
+                  <img
+                    src="assets/img/ec-exteriores.jpg"
+                    alt="Exteriores Metropolitan Santiago"
+                    loading="lazy"
+                  />
+                </div>
+                <h3 class="ec-espacio__titulo">EXTERIORES</h3>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           CONECTIVIDAD AVANZADA
+           Imagen izq + título rojo + texto justificado der
+      ===================== -->
+      <section class="ec-conectividad" aria-labelledby="ecConectividadTitulo">
+        <div class="ec-conectividad__media">
+          <img
+            src="assets/img/ec-conectividad.jpg"
+            alt="Conectividad avanzada en Metropolitan Santiago"
+            loading="lazy"
+          />
+        </div>
+        <div class="ec-conectividad__body" data-animate>
+          <h2 class="ec-conectividad__titulo" id="ecConectividadTitulo">
+            CONECTIVIDAD
+            <br />
+            AVANZADA
+          </h2>
+          <p class="ec-conectividad__texto">
+            Según el Ranking Connectivity Scorecard, Chile lidera el desarrollo
+            en América Latina de tecnologías de telecomunicaciones. Información
+            satelital y conexión a internet que están disponibles a lo largo de
+            todo el territorio chileno.
+          </p>
+        </div>
+      </section>
+
+      <!-- =====================
+           HAN CONFIADO EN NOSOTROS
+           Título rojo centrado + 5 círculos con logos
+      ===================== -->
+      <section class="ec-clientes" aria-labelledby="ecClientesTitulo">
+        <div class="ec-clientes__container">
+          <header class="ec-clientes__header" data-animate>
+            <h2 class="ec-clientes__titulo" id="ecClientesTitulo">
+              HAN CONFIADO
+              <br />
+              EN NOSOTROS
+            </h2>
+          </header>
+          <div class="ec-clientes__grid">
+            <div class="ec-cliente" data-animate>
+              <img
+                src="assets/img/logo-01.jpg"
+                alt="Cliente Metropolitan Santiago"
+                loading="lazy"
+              />
+            </div>
+            <div class="ec-cliente" data-animate data-delay="80">
+              <img
+                src="assets/img/logo-02.jpg"
+                alt="Cliente Metropolitan Santiago"
+                loading="lazy"
+              />
+            </div>
+            <div class="ec-cliente" data-animate data-delay="120">
+              <img
+                src="assets/img/logo-03.jpg"
+                alt="Cliente Metropolitan Santiago"
+                loading="lazy"
+              />
+            </div>
+            <div class="ec-cliente" data-animate data-delay="160">
+              <img
+                src="assets/img/logo-04.jpg"
+                alt="Cliente Metropolitan Santiago"
+                loading="lazy"
+              />
+            </div>
+            <div class="ec-cliente" data-animate data-delay="200">
+              <img
+                src="assets/img/logo-05.jpg"
+                alt="Cliente Metropolitan Santiago"
+                loading="lazy"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           BANNER FINAL — imagen oscura, texto blanco centrado
+      ===================== -->
+      <section
+        class="ec-cta-banner"
+        aria-label="Eleva tus encuentros empresariales"
+      >
+        <div class="ec-cta-banner__media">
+          <img
+            src="assets/img/ec-cta-banner.jpg"
+            alt="Eventos empresariales exclusivos Metropolitan Santiago"
+            class="ec-cta-banner__img"
+            loading="lazy"
+          />
+          <div class="ec-cta-banner__overlay"></div>
+        </div>
+        <div class="ec-cta-banner__content" data-animate>
+          <p class="ec-cta-banner__texto">
+            Eleva tus encuentros empresariales en el centro
+            <br />
+            de eventos más exclusivo de Santiago.
+          </p>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <div class="site-footer__col site-footer__col--brand" data-animate>
+          <a
+            href="index.html"
+            class="site-footer__brand"
+            aria-label="Metropolitan Santiago"
+          >
+            <img
+              src="assets/img/logo-met-footer.png"
+              alt="Metropolitan Santiago Convention & Event Center"
+              class="site-footer__logo"
+              loading="lazy"
+            />
+          </a>
+          <address class="site-footer__address">
+            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,
+            <br />
+            Santiago | Chile
+            <br />
+            Tel:
+            <a href="tel:+56442057500">+56442057500</a>
+            <br />
+            <a href="mailto:info@metropolitansantiago.cl">
+              info@metropolitansantiago.cl
+            </a>
+          </address>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--nav"
+          data-animate
+          data-delay="100"
+        >
+          <div class="site-footer__social">
+            <h3 class="site-footer__label">RRSS</h3>
+            <div class="site-footer__social-links">
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="#" aria-label="YouTube" class="site-footer__social-link">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="WhatsApp"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+          <nav class="site-footer__menu" aria-label="Menú footer">
+            <h3 class="site-footer__label">MENÚ</h3>
+            <ul class="site-footer__menu-list">
+              <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+              <li><a href="salones.html">Espacios</a></li>
+              <li><a href="calendario.html">Calendario</a></li>
+              <li><a href="eventos-corporativos.html">Tipo de Evento</a></li>
+              <li><a href="menu-corporativo.html">Servicios</a></li>
+              <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--form"
+          data-animate
+          data-delay="200"
+        >
+          <h3 class="site-footer__label">FORMULARIO</h3>
+          <form class="site-footer__form" novalidate>
+            <div class="site-footer__field">
+              <input
+                type="text"
+                placeholder="Nombre y apellido"
+                class="site-footer__input"
+                aria-label="Nombre y apellido"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="email"
+                placeholder="Email"
+                class="site-footer__input"
+                aria-label="Email"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="tel"
+                placeholder="Teléfono"
+                class="site-footer__input"
+                aria-label="Teléfono"
+              />
+            </div>
+            <div class="site-footer__field">
+              <select
+                class="site-footer__input site-footer__select"
+                aria-label="Tipo de Evento"
+              >
+                <option value="" disabled selected>Tipo de Evento</option>
+                <option value="corporativo">Corporativo</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="congresos">Congresos</option>
+                <option value="ferias">Ferias</option>
+                <option value="celebraciones">Celebraciones</option>
+              </select>
+            </div>
+            <div class="site-footer__field">
+              <textarea
+                placeholder="Mensaje"
+                class="site-footer__input site-footer__textarea"
+                aria-label="Mensaje"
+                rows="4"
+              ></textarea>
+            </div>
+            <div class="site-footer__field">
+              <button type="submit" class="site-footer__submit">
+                <span>ENVIAR</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTop"
+      class="scroll-top"
+      type="button"
+      aria-label="Volver al inicio"
+    >
+      <svg class="scroll-top__svg" viewBox="0 0 44 44" fill="none">
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="rgba(255,255,255,0.2)"
+          stroke-width="2"
+        />
+        <circle
+          class="scroll-top__circle"
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="var(--color-red)"
+          stroke-width="2"
+          stroke-dasharray="125.66"
+          stroke-dashoffset="125.66"
+          stroke-linecap="round"
+          transform="rotate(-90 22 22)"
+        />
+      </svg>
+      <span class="scroll-top__arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+    <!-- =====================
+         LIGHTBOX
+    ===================== -->
+    <div
+      class="ec-lightbox"
+      id="ecLightbox"
+      aria-modal="true"
+      role="dialog"
+      aria-label="Galería de imágenes"
+      hidden
+    >
+      <div class="ec-lightbox__panel">
+        <button
+          type="button"
+          class="ec-lightbox__close js-lightbox-close"
+          aria-label="Cerrar galería"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path
+              d="M18 6L6 18M6 6l12 12"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </button>
+
+        <!-- Imagen principal con flechas encima -->
+        <div class="ec-lightbox__main">
+          <div class="ec-lightbox__img-wrap">
+            <img src="" alt="" class="ec-lightbox__img" id="ecLightboxImg" />
+          </div>
+        </div>
+
+        <!-- Fila inferior: thumbs izq + flechas der -->
+        <div class="ec-lightbox__bottom">
+          <div class="ec-lightbox__thumbs" id="ecLightboxThumbs"></div>
+          <div class="ec-lightbox__arrows">
+            <button
+              type="button"
+              class="ec-lightbox__arrow ec-lightbox__arrow--prev js-lightbox-prev"
+              aria-label="Imagen anterior"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M13 4l-6 6 6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="ec-lightbox__arrow ec-lightbox__arrow--next js-lightbox-next"
+              aria-label="Siguiente imagen"
+            >
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M7 4l6 6-6 6"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <p class="ec-lightbox__caption" id="ecLightboxCaption"></p>
+      </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

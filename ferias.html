@@ -1,0 +1,641 @@
+<!doctype html>
+<html lang="es-CL">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#cc2b21" />
+    <title>Ferias | Metropolitan Santiago Convention & Event Center</title>
+    <meta
+      name="description"
+      content="El escenario ideal para tu próxima feria en Chile. Metropolitan Santiago, en el corazón de Vitacura, con infraestructura versátil de clase mundial."
+    />
+    <link rel="canonical" href="https://www.metropolitansantiago.cl/ferias" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      media="print"
+      onload="this.media = 'all'"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+    />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="icon" type="image/png" href="assets/img/favicon.png" />
+  </head>
+  <body data-current-section="tipo-evento">
+    <a href="#main-content" class="skip-nav">Saltar al contenido</a>
+
+    <!-- HEADER -->
+    <header class="site-header" id="siteHeader">
+      <div class="site-header__inner">
+        <a
+          href="index.html"
+          class="site-header__brand"
+          aria-label="Metropolitan Santiago"
+        >
+          <img
+            src="assets/img/Logo-MET.png"
+            alt="Metropolitan Santiago"
+            title="Metropolitan Santiago"
+            width="200"
+            height="auto"
+            loading="eager"
+            class="site-header__logo"
+          />
+        </a>
+        <nav
+          class="site-header__nav site-nav"
+          aria-label="Navegación principal"
+        >
+          <ul class="site-nav__list">
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="quienes-somos"
+              >
+                Quiénes Somos
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="espacios"
+              >
+                Espacios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="calendario"
+              >
+                Calendario
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link is-active"
+                data-menu-trigger="tipo-evento"
+              >
+                Tipo de Evento
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="servicios"
+              >
+                Servicios
+              </button>
+            </li>
+            <li class="site-nav__item">
+              <button
+                type="button"
+                class="site-nav__link"
+                data-menu-trigger="sustentabilidad"
+              >
+                Sustentabilidad
+              </button>
+            </li>
+          </ul>
+        </nav>
+        <div class="site-header__actions">
+          <div class="site-header__langs" aria-label="Selector de idioma">
+            <a href="#" class="site-header__lang">ESP</a>
+            <a href="#" class="site-header__lang">ING</a>
+          </div>
+          <div class="site-header__actions-row">
+            <a href="#" class="site-header__cta">COTIZA AQUÍ</a>
+            <button
+              class="site-header__toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Abrir menú"
+              aria-expanded="false"
+              aria-controls="megaMenu"
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="mega-menu" id="megaMenu" aria-hidden="true">
+        <div class="mega-menu__inner">
+          <div class="mega-menu__panel">
+            <button
+              class="mega-menu__close"
+              id="megaMenuClose"
+              type="button"
+              aria-label="Cerrar menú"
+            >
+              <span></span>
+              <span></span>
+            </button>
+            <div class="mega-menu__grid">
+              <div class="mega-menu__social">
+                <h3 class="mega-menu__title">RRSS</h3>
+                <div class="mega-menu__social-links">
+                  <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </a>
+                  <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                  </a>
+                  <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
+                </div>
+              </div>
+              <div class="mega-menu__group" data-menu-section="quienes-somos">
+                <h3 class="mega-menu__title">Quiénes Somos</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="quienes-somos.html">Quienes Somos</a></li>
+                  <li><a href="porque-santiago.html">¿Por qué Santiago?</a></li>
+                  <li><a href="valor.html">Valor</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="espacios">
+                <h3 class="mega-menu__title">Espacios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="salones.html">Salones</a></li>
+                  <li><a href="#">360</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="calendario">
+                <h3 class="mega-menu__title">Calendario</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="calendario.html">Eventos</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="tipo-evento">
+                <h3 class="mega-menu__title">Tipo de Evento</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="eventos-corporativos.html">Corporativo</a></li>
+                  <li><a href="entertainment.html">Entertainment</a></li>
+                  <li><a href="mice.html">Mice</a></li>
+                  <li><a href="ferias.html">Ferias</a></li>
+                  <li><a href="matrimonios.html">Novios</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="servicios">
+                <h3 class="mega-menu__title">Servicios</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="gastronomia.html">Gastronomía</a></li>
+                  <li><a href="produccion.html">Producción y Tecnología</a></li>
+                </ul>
+              </div>
+
+              <div class="mega-menu__group" data-menu-section="sustentabilidad">
+                <h3 class="mega-menu__title">Sustentabilidad</h3>
+                <ul class="mega-menu__links">
+                  <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
+                </ul>
+              </div>
+              <aside class="mega-menu__feature">
+                <img
+                  src="assets/img/banner.jpg"
+                  alt="Celebraciones especiales"
+                />
+                <div class="mega-menu__feature-content">
+                  <h3 class="mega-menu__title">
+                    CELEBRACIONES
+                    <br />
+                    ESPECIALES
+                  </h3>
+                  <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
+                </div>
+              </aside>
+            </div>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main id="main-content">
+      <!-- =====================
+           HERO — slider con 2 imágenes
+      ===================== -->
+      <section class="hero ec-hero" aria-label="Ferias Metropolitan Santiago">
+        <div class="swiper hero-slider">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <article class="hero-slide">
+                <div class="hero-slide__media">
+                  <img
+                    src="assets/img/ferias-hero.jpg"
+                    alt="El escenario ideal para tu próxima feria en Chile"
+                    title="Ferias — Metropolitan Santiago"
+                    class="hero-media--image"
+                    loading="eager"
+                  />
+                </div>
+                <div class="hero-slide__overlay"></div>
+                <div class="hero-slide__container">
+                  <div class="hero-slide__content">
+                    <h1 class="hero-slide__title">
+                      EL ESCENARIO IDEAL
+                      <br />
+                      PARA TU PRÓXIMA FERIA
+                      <br />
+                      EN CHILE
+                    </h1>
+                    <div class="hero-slide__bottom">
+                      <div class="hero-slide__line" aria-hidden="true"></div>
+                      <div class="hero-slide__footer">
+                        <a href="#" class="salones-hero__cta">
+                          <span>COTIZAR EVENTO</span>
+                          <span aria-hidden="true">→</span>
+                        </a>
+                        <div class="hero-slide__controls">
+                          <button
+                            class="hero-slider__button hero-slider__button--prev"
+                            type="button"
+                            aria-label="Slide anterior"
+                          >
+                            <span aria-hidden="true">&#10094;</span>
+                          </button>
+                          <button
+                            class="hero-slider__button hero-slider__button--next"
+                            type="button"
+                            aria-label="Siguiente slide"
+                          >
+                            <span aria-hidden="true">&#10095;</span>
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           INTRO — título rojo izq + texto justificado + imagen der
+           Mismo patrón que ec-intro
+      ===================== -->
+      <section
+        class="ec-intro ferias-intro"
+        aria-labelledby="feriasIntroTitulo"
+      >
+        <div class="ec-intro__container">
+          <div class="ec-intro__body" data-animate>
+            <h2 class="ec-intro__titulo" id="feriasIntroTitulo">
+              FERIAS EN
+              <br />
+              METROPOLITAN
+            </h2>
+            <p class="ec-intro__texto">
+              Con el respaldo global de GL events y una infraestructura versátil
+              de clase mundial en el corazón de Vitacura.
+            </p>
+          </div>
+          <div class="ec-intro__media" data-animate data-delay="150">
+            <img
+              src="assets/img/ferias-intro.jpg"
+              alt="Ferias en Metropolitan Santiago"
+              title="Ferias — Metropolitan Santiago"
+              loading="lazy"
+            />
+          </div>
+        </div>
+      </section>
+      <!-- =====================
+           DESCRIPCIÓN — imagen izq + dos párrafos der (sin título)
+      ===================== -->
+      <section
+        class="ferias-descripcion"
+        aria-label="Por qué Metropolitan para tu feria"
+      >
+        <div class="ferias-descripcion__media" data-animate>
+          <img
+            src="assets/img/ferias-descripcion.jpg"
+            alt="Feria al aire libre en Metropolitan Santiago"
+            loading="lazy"
+          />
+        </div>
+        <div class="ferias-descripcion__body" data-animate data-delay="150">
+          <div class="ferias-descripcion__inner">
+            <p class="ferias-descripcion__texto">
+              En Metropolitan Santiago combinamos una ubicación privilegiada en
+              uno de los barrios más seguros y exclusivos de Santiago, Vitacura,
+              con la experiencia y la red global de GL events, líder mundial en
+              la organización de eventos y exposiciones con presencia en los
+              cinco continentes.
+            </p>
+            <p class="ferias-descripcion__texto">
+              Entendemos que una feria exitosa requiere más que metros
+              cuadrados; necesita infraestructura de vanguardia, logística
+              impecable y una visión estratégica centrada en la innovación y el
+              impacto internacional. Somos el puente entre tu visión y una
+              ejecución de excelencia.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           FERIAS DESTACADAS — título rojo + 3 cards + botón CTA
+      ===================== -->
+      <section
+        class="ferias-destacadas"
+        aria-labelledby="feriasDestacadasTitulo"
+      >
+        <div class="ferias-destacadas__container">
+          <header class="ferias-destacadas__header" data-animate>
+            <h2 class="ferias-destacadas__titulo" id="feriasDestacadasTitulo">
+              FERIAS DESTACADAS
+            </h2>
+          </header>
+
+          <div class="ferias-destacadas__grid">
+            <article class="ferias-dest-card" data-animate data-delay="0">
+              <div class="ferias-dest-card__media">
+                <img
+                  src="assets/img/ferias-expo-vivienda.jpg"
+                  alt="Expo Vivienda en Metropolitan Santiago"
+                  loading="lazy"
+                />
+              </div>
+              <p class="ferias-dest-card__nombre">EXPO VIVIENDA</p>
+            </article>
+
+            <article class="ferias-dest-card" data-animate data-delay="100">
+              <div class="ferias-dest-card__media">
+                <img
+                  src="assets/img/ferias-expo-seguridad.jpg"
+                  alt="Expo Seguridad en Metropolitan Santiago"
+                  loading="lazy"
+                />
+              </div>
+              <p class="ferias-dest-card__nombre">EXPO SEGURIDAD</p>
+            </article>
+
+            <article class="ferias-dest-card" data-animate data-delay="200">
+              <div class="ferias-dest-card__media">
+                <img
+                  src="assets/img/ferias-expo-salud.jpg"
+                  alt="Expo Salud en Metropolitan Santiago"
+                  loading="lazy"
+                />
+              </div>
+              <p class="ferias-dest-card__nombre">EXPO SALUD</p>
+            </article>
+          </div>
+
+          <div class="ferias-destacadas__cta" data-animate>
+            <a href="#" class="salones-hero__cta">
+              <span>COTIZA TU EVENTO AQUÍ</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- =====================
+           SOLUCIONES INTEGRALES — título rojo + lista + imagen full
+      ===================== -->
+      <section
+        class="ferias-soluciones"
+        aria-labelledby="feriasSolucionesTitulo"
+      >
+        <div class="ferias-soluciones__container">
+          <header class="ferias-soluciones__header" data-animate>
+            <h2 class="ferias-soluciones__titulo" id="feriasSolucionesTitulo">
+              SOLUCIONES INTEGRALES
+              <br />
+              PARA TU EXPOSICIÓN
+            </h2>
+          </header>
+
+          <ul class="ferias-soluciones__lista" role="list">
+            <li class="ferias-soluciones__item" data-animate>
+              ACREDITACIÓN Y CONTROL DE ASISTENTES
+            </li>
+            <li class="ferias-soluciones__item" data-animate data-delay="60">
+              MODULACIÓN Y DISEÑO DE STANDS (FORMATOS PERSONALIZADOS)
+            </li>
+            <li class="ferias-soluciones__item" data-animate data-delay="120">
+              INTERNET DEDICADO DE ALTA VELOCIDAD (FIBRA ÓPTICA)
+            </li>
+            <li class="ferias-soluciones__item" data-animate data-delay="180">
+              GENERACIÓN Y DISTRIBUCIÓN ELÉCTRICA DE ALTA POTENCIA
+            </li>
+            <li class="ferias-soluciones__item" data-animate data-delay="240">
+              SERVICIOS DE ASEO Y SEGURIDAD PROFESIONAL
+            </li>
+          </ul>
+        </div>
+
+        <!-- Imagen full ancho debajo de la lista -->
+        <div class="ferias-soluciones__media" data-animate>
+          <img
+            src="assets/img/ferias-soluciones.jpg"
+            alt="Exposición en Metropolitan Santiago"
+            loading="lazy"
+          />
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer" role="contentinfo">
+      <div class="site-footer__inner">
+        <div class="site-footer__col site-footer__col--brand" data-animate>
+          <a
+            href="index.html"
+            class="site-footer__brand"
+            aria-label="Metropolitan Santiago"
+          >
+            <img
+              src="assets/img/logo-met-footer.png"
+              alt="Metropolitan Santiago Convention & Event Center"
+              class="site-footer__logo"
+              loading="lazy"
+            />
+          </a>
+          <address class="site-footer__address">
+            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,
+            <br />
+            Santiago | Chile
+            <br />
+            Tel:
+            <a href="tel:+56442057500">+56442057500</a>
+            <br />
+            <a href="mailto:info@metropolitansantiago.cl">
+              info@metropolitansantiago.cl
+            </a>
+          </address>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--nav"
+          data-animate
+          data-delay="100"
+        >
+          <div class="site-footer__social">
+            <h3 class="site-footer__label">RRSS</h3>
+            <div class="site-footer__social-links">
+              <a
+                href="#"
+                aria-label="Instagram"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="#" aria-label="YouTube" class="site-footer__social-link">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="WhatsApp"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+          <nav class="site-footer__menu" aria-label="Menú footer">
+            <h3 class="site-footer__label">MENÚ</h3>
+            <ul class="site-footer__menu-list">
+              <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+              <li><a href="salones.html">Espacios</a></li>
+              <li><a href="calendario.html">Calendario</a></li>
+              <li><a href="eventos-corporativos.html">Tipo de Evento</a></li>
+              <li><a href="menu-corporativo.html">Servicios</a></li>
+              <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
+            </ul>
+          </nav>
+        </div>
+        <div
+          class="site-footer__col site-footer__col--form"
+          data-animate
+          data-delay="200"
+        >
+          <h3 class="site-footer__label">FORMULARIO</h3>
+          <form class="site-footer__form" novalidate>
+            <div class="site-footer__field">
+              <input
+                type="text"
+                placeholder="Nombre y apellido"
+                class="site-footer__input"
+                aria-label="Nombre y apellido"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="email"
+                placeholder="Email"
+                class="site-footer__input"
+                aria-label="Email"
+              />
+            </div>
+            <div class="site-footer__field">
+              <input
+                type="tel"
+                placeholder="Teléfono"
+                class="site-footer__input"
+                aria-label="Teléfono"
+              />
+            </div>
+            <div class="site-footer__field">
+              <select
+                class="site-footer__input site-footer__select"
+                aria-label="Tipo de Evento"
+              >
+                <option value="" disabled selected>Tipo de Evento</option>
+                <option value="corporativo">Corporativo</option>
+                <option value="entertainment">Entertainment</option>
+                <option value="congresos">Congresos</option>
+                <option value="ferias">Ferias</option>
+                <option value="celebraciones">Celebraciones</option>
+              </select>
+            </div>
+            <div class="site-footer__field">
+              <textarea
+                placeholder="Mensaje"
+                class="site-footer__input site-footer__textarea"
+                aria-label="Mensaje"
+                rows="4"
+              ></textarea>
+            </div>
+            <div class="site-footer__field">
+              <button type="submit" class="site-footer__submit">
+                <span>ENVIAR</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </footer>
+
+    <button
+      id="scrollToTop"
+      class="scroll-top"
+      type="button"
+      aria-label="Volver al inicio"
+    >
+      <svg class="scroll-top__svg" viewBox="0 0 44 44" fill="none">
+        <circle
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="rgba(255,255,255,0.2)"
+          stroke-width="2"
+        />
+        <circle
+          class="scroll-top__circle"
+          cx="22"
+          cy="22"
+          r="20"
+          stroke="var(--color-red)"
+          stroke-width="2"
+          stroke-dasharray="125.66"
+          stroke-dashoffset="125.66"
+          stroke-linecap="round"
+          transform="rotate(-90 22 22)"
+        />
+      </svg>
+      <span class="scroll-top__arrow" aria-hidden="true">↑</span>
+    </button>
+
+    <div id="cursorDot" class="cursor-dot" aria-hidden="true"></div>
+    <div id="cursorRing" class="cursor-ring" aria-hidden="true"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script src="assets/js/main.js"></script>
+  </body>
+</html>

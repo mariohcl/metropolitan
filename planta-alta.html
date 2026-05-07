@@ -81,11 +81,12 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <noscript
-      ><link
+    <noscript></noscript>
+      <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    /></noscript>
+      />
+    </noscript>
 
     <!-- Swiper CSS -->
     <link
@@ -97,11 +98,11 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   </head>
-  <body>
+  <body data-current-section="espacios">
     <!-- Saltar al contenido principal (accesibilidad) -->
     <a href="#main-content" class="skip-nav">Saltar al contenido</a>
 
-    <header class="site-header site-header--solid" id="siteHeader">
+    <header class="site-header site-header--no-hero" id="siteHeader">
       <div class="site-header__inner">
         <a
           href="#"
@@ -225,36 +226,34 @@
               <div class="mega-menu__social">
                 <h3 class="mega-menu__title">RRSS</h3>
                 <div class="mega-menu__social-links">
-                  <a href="#" aria-label="Instagram"
-                    ><i class="fa-brands fa-instagram"></i
-                  ></a>
-                  <a href="#" aria-label="LinkedIn"
-                    ><i class="fa-brands fa-linkedin-in"></i
-                  ></a>
-                  <a href="#" aria-label="YouTube"
-                    ><i class="fa-brands fa-youtube"></i
-                  ></a>
-                  <a href="#" aria-label="WhatsApp"
-                    ><i class="fa-brands fa-whatsapp"></i
-                  ></a>
+                  <a href="#" aria-label="Instagram"></a>
+                    <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </a>
+                  <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                  </a>
+                  <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
                 </div>
               </div>
 
               <div class="mega-menu__group" data-menu-section="quienes-somos">
                 <h3 class="mega-menu__title">Quiénes Somos</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">GL events</a></li>
-                  <li><a href="#">Metropolitan Santiago</a></li>
-                  <li><a href="#">Santiago</a></li>
+                  <li><a href="quienes-somos.html">Quienes Somos</a></li>
+                  <li><a href="porque-santiago.html">¿Por qué Santiago?</a></li>
+                  <li><a href="valor.html">Valor</a></li>
                 </ul>
               </div>
 
               <div class="mega-menu__group" data-menu-section="espacios">
                 <h3 class="mega-menu__title">Espacios</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Landing Salones</a></li>
-                  <li><a href="#">Planta alta</a></li>
-                  <li><a href="#">Planta baja</a></li>
+                  <li><a href="salones.html">Salones</a></li>
                   <li><a href="#">360</a></li>
                 </ul>
               </div>
@@ -262,34 +261,33 @@
               <div class="mega-menu__group" data-menu-section="calendario">
                 <h3 class="mega-menu__title">Calendario</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">&nbsp;</a></li>
+                  <li><a href="calendario.html">Eventos</a></li>
                 </ul>
               </div>
 
               <div class="mega-menu__group" data-menu-section="tipo-evento">
                 <h3 class="mega-menu__title">Tipo de Evento</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Corporativo</a></li>
-                  <li><a href="#">Entertainment</a></li>
-                  <li><a href="#">Mice</a></li>
-                  <li><a href="#">Ferias</a></li>
-                  <li><a href="#">Celebraciones</a></li>
-                  <li><a href="#">Novios</a></li>
+                  <li><a href="eventos-corporativos.html">Corporativo</a></li>
+                  <li><a href="entertainment.html">Entertainment</a></li>
+                  <li><a href="mice.html">Mice</a></li>
+                  <li><a href="ferias.html">Ferias</a></li>
+                  <li><a href="matrimonios.html">Novios</a></li>
                 </ul>
               </div>
 
               <div class="mega-menu__group" data-menu-section="servicios">
                 <h3 class="mega-menu__title">Servicios</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Gastronomía</a></li>
-                  <li><a href="#">Audiovisual</a></li>
+                  <li><a href="gastronomia.html">Gastronomía</a></li>
+                  <li><a href="produccion.html">Producción y Tecnología</a></li>
                 </ul>
               </div>
 
               <div class="mega-menu__group" data-menu-section="sustentabilidad">
                 <h3 class="mega-menu__title">Sustentabilidad</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">&nbsp;</a></li>
+                 <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
                 </ul>
               </div>
 
@@ -300,7 +298,9 @@
                 />
                 <div class="mega-menu__feature-content">
                   <h3 class="mega-menu__title">
-                    CELEBRACIONES<br />ESPECIALES
+                    CELEBRACIONES
+                    <br />
+                    ESPECIALES
                   </h3>
                   <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
                 </div>
@@ -320,7 +320,9 @@
           <!-- COLUMNA IZQUIERDA: Título + Texto -->
           <div class="salon-detail__body">
             <h1 class="salon-detail__title" id="salon-detail-title">
-              SALONES<br />PLANTA ALTA
+              SALONES
+              <br />
+              PLANTA ALTA
             </h1>
 
             <div class="salon-detail__texts">
@@ -481,7 +483,7 @@
             <article class="salon-ficha" data-salon-id="salon-parque">
               <div class="salon-ficha__plano">
                 <img
-                  src="assets/img/Salon-parque.png"
+                  src="assets/img/salon-parque.png"
                   alt="Plano Salón Parque"
                   loading="lazy"
                 />
@@ -538,14 +540,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
-                      href="assets/img/Salon-parque.png"
+                      href="assets/img/salon-parque.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -612,14 +616,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
                       href="assets/img/terraza-parque.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -629,7 +635,7 @@
             <article class="salon-ficha" data-salon-id="foyer-parque">
               <div class="salon-ficha__plano">
                 <img
-                  src="assets/img/Foyer-parque.png"
+                  src="assets/img/foyer-parque.png"
                   alt="Plano Foyer Parque"
                   loading="lazy"
                 />
@@ -659,14 +665,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
-                      href="assets/img/Foyer-parque.png"
+                      href="assets/img/foyer-parque.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -676,7 +684,7 @@
             <article class="salon-ficha" data-salon-id="salon-polo">
               <div class="salon-ficha__plano">
                 <img
-                  src="assets/img/Salon-polo.png"
+                  src="assets/img/salon-polo.png"
                   alt="Plano Salón Polo"
                   loading="lazy"
                 />
@@ -733,14 +741,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
-                      href="assets/img/Salon-polo.png"
+                      href="assets/img/salon-polo.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -807,14 +817,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
                       href="assets/img/terraza-columnas.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -881,14 +893,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
                       href="assets/img/terraza-manquehue.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -898,7 +912,7 @@
             <article class="salon-ficha" data-salon-id="salon-manquehue">
               <div class="salon-ficha__plano">
                 <img
-                  src="assets/img/Salon-manquehue.png"
+                  src="assets/img/salon-manquehue.png"
                   alt="Plano Salón Manquehue"
                   loading="lazy"
                 />
@@ -955,14 +969,16 @@
                       href="#"
                       class="salon-ficha__btn ver-fotos-btn"
                       data-fotos="assets/img/modal-01.jpg,assets/img/modal-02.jpg,assets/img/modal-03.jpg"
-                      >VER FOTOS</a
                     >
+                      VER FOTOS
+                    </a>
                     <a
-                      href="assets/img/Salon-manquehue.png"
+                      href="assets/img/salon-manquehue.png"
                       download
                       class="salon-ficha__btn"
-                      >DESCARGAR PLANO</a
                     >
+                      DESCARGAR PLANO
+                    </a>
                   </div>
                 </div>
               </div>
@@ -993,17 +1009,23 @@
           </a>
 
           <address class="site-footer__address">
-            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,<br />
-            Santiago | Chile<br />
-            Tel: <a href="tel:+56442057500">+56442057500</a><br />
+            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,
+            <br />
+            Santiago | Chile
+            <br />
+            Tel:
+            <a href="tel:+56442057500">+56442057500</a>
+            <br />
             <a
               href="/cdn-cgi/l/email-protection#f1989f979eb19c9485839e819e9d9885909f82909f859890969edf929d"
-              ><span
+            >
+              <span
                 class="__cf_email__"
                 data-cfemail="9ef7f0f8f1def3fbeaecf1eef1f2f7eafff0edfff0eaf7fff9f1b0fdf2"
-                >[email&#160;protected]</span
-              ></a
-            >
+              >
+                [email&#160;protected]
+              </span>
+            </a>
           </address>
         </div>
 

@@ -84,11 +84,12 @@
       media="print"
       onload="this.media = 'all'"
     />
-    <noscript
-      ><link
+    <noscript></noscript>
+      <link
         rel="stylesheet"
         href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
-    /></noscript>
+      />
+    </noscript>
 
     <!-- Swiper CSS -->
     <link
@@ -100,11 +101,11 @@
     <link rel="stylesheet" href="assets/css/styles.css" />
     <link rel="icon" type="image/png" href="assets/img/favicon.png" />
   </head>
-  <body>
+  <body data-current-section="calendario">
     <!-- Saltar al contenido principal (accesibilidad) -->
     <a href="#main-content" class="skip-nav">Saltar al contenido</a>
 
-    <header class="site-header site-header--solid" id="siteHeader">
+    <header class="site-header" id="siteHeader">
       <div class="site-header__inner">
         <a
           href="#"
@@ -223,65 +224,67 @@
               <div class="mega-menu__social">
                 <h3 class="mega-menu__title">RRSS</h3>
                 <div class="mega-menu__social-links">
-                  <a href="#" aria-label="Instagram"
-                    ><i class="fa-brands fa-instagram"></i
-                  ></a>
-                  <a href="#" aria-label="LinkedIn"
-                    ><i class="fa-brands fa-linkedin-in"></i
-                  ></a>
-                  <a href="#" aria-label="YouTube"
-                    ><i class="fa-brands fa-youtube"></i
-                  ></a>
-                  <a href="#" aria-label="WhatsApp"
-                    ><i class="fa-brands fa-whatsapp"></i
-                  ></a>
+                  <a href="#" aria-label="Instagram">
+                    <i class="fa-brands fa-instagram"></i>
+                  </a>
+                  <a href="#" aria-label="LinkedIn">
+                    <i class="fa-brands fa-linkedin-in"></i>
+                  </a>
+                  <a href="#" aria-label="YouTube">
+                    <i class="fa-brands fa-youtube"></i>
+                  </a>
+                  <a href="#" aria-label="WhatsApp">
+                    <i class="fa-brands fa-whatsapp"></i>
+                  </a>
                 </div>
               </div>
               <div class="mega-menu__group" data-menu-section="quienes-somos">
                 <h3 class="mega-menu__title">Quiénes Somos</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">GL events</a></li>
-                  <li><a href="#">Metropolitan Santiago</a></li>
-                  <li><a href="#">Santiago</a></li>
+                  <li><a href="quienes-somos.html">Quienes Somos</a></li>
+                  <li><a href="porque-santiago.html">¿Por qué Santiago?</a></li>
+                  <li><a href="valor.html">Valor</a></li>
                 </ul>
               </div>
+
               <div class="mega-menu__group" data-menu-section="espacios">
                 <h3 class="mega-menu__title">Espacios</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Landing Salones</a></li>
-                  <li><a href="#">Planta alta</a></li>
-                  <li><a href="#">Planta baja</a></li>
+                  <li><a href="salones.html">Salones</a></li>
                   <li><a href="#">360</a></li>
                 </ul>
               </div>
+
               <div class="mega-menu__group" data-menu-section="calendario">
                 <h3 class="mega-menu__title">Calendario</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="calendario.html">Nuestros Eventos</a></li>
+                  <li><a href="calendario.html">Eventos</a></li>
                 </ul>
               </div>
+
               <div class="mega-menu__group" data-menu-section="tipo-evento">
                 <h3 class="mega-menu__title">Tipo de Evento</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Corporativo</a></li>
-                  <li><a href="#">Entertainment</a></li>
-                  <li><a href="#">Mice</a></li>
-                  <li><a href="#">Ferias</a></li>
-                  <li><a href="#">Celebraciones</a></li>
-                  <li><a href="#">Novios</a></li>
+                  <li><a href="eventos-corporativos.html">Corporativo</a></li>
+                  <li><a href="entertainment.html">Entertainment</a></li>
+                  <li><a href="mice.html">Mice</a></li>
+                  <li><a href="ferias.html">Ferias</a></li>
+                  <li><a href="matrimonios.html">Novios</a></li>
                 </ul>
               </div>
+
               <div class="mega-menu__group" data-menu-section="servicios">
                 <h3 class="mega-menu__title">Servicios</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">Gastronomía</a></li>
-                  <li><a href="#">Audiovisual</a></li>
+                  <li><a href="gastronomia.html">Gastronomía</a></li>
+                  <li><a href="produccion.html">Producción y Tecnología</a></li>
                 </ul>
               </div>
+
               <div class="mega-menu__group" data-menu-section="sustentabilidad">
                 <h3 class="mega-menu__title">Sustentabilidad</h3>
                 <ul class="mega-menu__links">
-                  <li><a href="#">&nbsp;</a></li>
+                  <li><a href="sustentabilidad.html">Sustentabilidad</a></li>
                 </ul>
               </div>
               <aside class="mega-menu__feature">
@@ -291,7 +294,9 @@
                 />
                 <div class="mega-menu__feature-content">
                   <h3 class="mega-menu__title">
-                    CELEBRACIONES<br />ESPECIALES
+                    CELEBRACIONES
+                    <br />
+                    ESPECIALES
                   </h3>
                   <a href="#" class="mega-menu__feature-btn">COTIZA AQUÍ</a>
                 </div>
@@ -417,7 +422,7 @@
               data-titulo="fiestas one"
             >
               <a
-                href="#"
+                href="evento-detalle.html"
                 class="cal-card__link"
                 aria-label="Fiestas One — Ver más"
               >
@@ -432,9 +437,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">05 DE MARZO / 21:00 HRS.</p>
                   <h3 class="cal-card__titulo">FIESTAS ONE</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -444,9 +450,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -469,9 +475,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">07 DE MARZO / 21:00 HRS.</p>
                   <h3 class="cal-card__titulo">KO</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -481,9 +488,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -510,9 +517,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">17 AL 19 DE MARZO / 21:00 HRS.</p>
                   <h3 class="cal-card__titulo">CONGRESO ACADES 2026</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -522,9 +530,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -553,9 +561,10 @@
                   <h3 class="cal-card__titulo">
                     TRIBUTO THE BEATLES THE BEATS
                   </h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -565,9 +574,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -594,9 +603,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">26 AL 29 DE MARZO / 21:00 HRS.</p>
                   <h3 class="cal-card__titulo">FERIA CH.ACO</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -606,9 +616,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -635,9 +645,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">28 Y 29 DE MARZO / 21:00 HRS.</p>
                   <h3 class="cal-card__titulo">EXPO MATRIMONIOS</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -647,9 +658,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -676,9 +687,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">05 DE ABRIL / 20:00 HRS.</p>
                   <h3 class="cal-card__titulo">NOMBRE EVENTO ABRIL</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -688,9 +700,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -717,9 +729,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">18 DE ABRIL / 19:00 HRS.</p>
                   <h3 class="cal-card__titulo">CONGRESO MEDICINA 2026</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -729,9 +742,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -758,9 +771,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">25 DE ABRIL / 10:00 HRS.</p>
                   <h3 class="cal-card__titulo">FERIA TECNOLOGÍA</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -770,9 +784,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -799,9 +813,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">10 DE MAYO / 20:00 HRS.</p>
                   <h3 class="cal-card__titulo">GALA ANUAL 2026</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -811,9 +826,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -840,9 +855,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">22 DE MAYO / 09:00 HRS.</p>
                   <h3 class="cal-card__titulo">SUMMIT LIDERAZGO</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -852,9 +868,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
 
@@ -881,9 +897,10 @@
                 <div class="cal-card__body">
                   <p class="cal-card__fecha">06 DE JUNIO / 11:00 HRS.</p>
                   <h3 class="cal-card__titulo">EXPO NOVIOS 2026</h3>
-                  <span class="cal-card__ver-mas"
-                    ><span>VER MÁS</span><span aria-hidden="true">→</span></span
-                  >
+                  <span class="cal-card__ver-mas">
+                    <span>VER MÁS</span>
+                    <span aria-hidden="true">→</span>
+                  </span>
                 </div>
               </a>
               <a
@@ -893,9 +910,9 @@
                 rel="noopener"
               >
                 <span>COMPRAR TICKETS</span>
-                <span class="cal-card__tickets-icon" aria-hidden="true"
-                  ><i class="fa-solid fa-ticket"></i
-                ></span>
+                <span class="cal-card__tickets-icon" aria-hidden="true">
+                  <i class="fa-solid fa-ticket"></i>
+                </span>
               </a>
             </article>
           </div>
@@ -937,17 +954,23 @@
             />
           </a>
           <address class="site-footer__address">
-            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,<br />
-            Santiago | Chile<br />
-            Tel: <a href="tel:+56442057500">+56442057500</a><br />
+            Costanera Sur S.J.E. de Balaguer 5600, Vitacura,
+            <br />
+            Santiago | Chile
+            <br />
+            Tel:
+            <a href="tel:+56442057500">+56442057500</a>
+            <br />
             <a
               href="/cdn-cgi/l/email-protection#4920272f2609242c3d3b26392625203d28273a28273d20282e26672a25"
-              ><span
+            >
+              <span
                 class="__cf_email__"
                 data-cfemail="bcd5d2dad3fcd1d9c8ced3ccd3d0d5c8ddd2cfddd2c8d5dddbd392dfd0"
-                >[email&#160;protected]</span
-              ></a
-            >
+              >
+                [email&#160;protected]
+              </span>
+            </a>
           </address>
         </div>
 
@@ -963,17 +986,26 @@
                 href="#"
                 aria-label="Instagram"
                 class="site-footer__social-link"
-                ><i class="fa-brands fa-instagram"></i
-              ></a>
-              <a href="#" aria-label="LinkedIn" class="site-footer__social-link"
-                ><i class="fa-brands fa-linkedin-in"></i
-              ></a>
-              <a href="#" aria-label="YouTube" class="site-footer__social-link"
-                ><i class="fa-brands fa-youtube"></i
-              ></a>
-              <a href="#" aria-label="WhatsApp" class="site-footer__social-link"
-                ><i class="fa-brands fa-whatsapp"></i
-              ></a>
+              >
+                <i class="fa-brands fa-instagram"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="LinkedIn"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-linkedin-in"></i>
+              </a>
+              <a href="#" aria-label="YouTube" class="site-footer__social-link">
+                <i class="fa-brands fa-youtube"></i>
+              </a>
+              <a
+                href="#"
+                aria-label="WhatsApp"
+                class="site-footer__social-link"
+              >
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
             </div>
           </div>
           <nav class="site-footer__menu" aria-label="Menú footer">
